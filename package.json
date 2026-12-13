@@ -1,0 +1,33 @@
+{
+  "name": "au-saathi",
+  "version": "1.0.0",
+  "description": "AU Saathi - grounded conversational search assistant for AU Small Finance Bank's public website",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "crawl": "node src/cli.js crawl",
+    "embed": "node src/cli.js embed",
+    "build:widget": "node widget/build.js",
+    "eval": "node eval/run.js",
+    "redteam": "node eval/redteam.js",
+    "loadtest": "node eval/loadtest.js",
+    "test": "node --test test/*.test.js",
+    "start:free": "node --import ./src/free.js src/server.js"
+  },
+  "dependencies": {
+    "@fastify/static": "^8.3.0",
+    "@huggingface/transformers": "^4.3.2",
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.28.2",
+    "fastify": "^5.12.9"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/bedrock-sdk": "^1.3.0",
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}
