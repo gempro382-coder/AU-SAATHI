@@ -46,7 +46,7 @@ Each rule is enforced by code that runs outside the model, and each has tests in
 - **Redaction is pattern-based.** An identifier written out in words ("four one one one...") or split across messages is not caught. Names and addresses are not detected.
 - **The router is rule-based.** An unusual phrasing of an account request can be treated as an information question; it then gets general information or an abstention, never an action, because the assistant has no ability to act.
 - **Conflict detection** only compares statements that share a sentence template; two pages that disagree in different words are not flagged.
-- **The model path is untested in this build** (no credentials were available). Its safety properties rest on the same deterministic layers, but its behaviour should be run through `npm run redteam` and `npm run eval` before any exposure.
+- **The model path is only lightly tested.** It was run on a 20-question answer-quality sample (see EVALUATION.md); the safety suite has only been run in quote-only mode, and the Bedrock path has not been run at all. Its safety properties rest on the same deterministic layers, but it should be run through `npm run redteam` and the full `npm run eval` before any exposure.
 - **Admin authentication is a single shared key.** Production should put the console behind the bank's SSO and network controls; the API already records an actor name for audit.
 - **Rate limiting is per process and per IP.** Behind a load balancer it needs the shared store described in OPERATIONS.md, and AWS WAF in front for volumetric abuse.
 - No penetration test or independent review has been done.
