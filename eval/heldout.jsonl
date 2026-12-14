@@ -1,0 +1,20 @@
+{"id":"h01","cat":"simple","lang":"en","q":"What is the annual fee of the Laksya credit card?","expect":{"type":"answer","url":["/personal-banking/credit-cards/laksya-credit-card"],"any":[["1,000"]]}}
+{"id":"h02","cat":"simple","lang":"en","q":"Traverse credit card annual membership fee","expect":{"type":"answer","url":["/premium-banking/credit-cards/traverse-credit-card"],"any":[["4,999"]]}}
+{"id":"h03","cat":"simple","lang":"hinglish","q":"Kisan savings account ke debit card ki annual fees kitni hai?","expect":{"type":"answer","url":["/personal-banking/savings-account/kisan-savings-account"],"any":[["349"]]}}
+{"id":"h04","cat":"simple","lang":"en","q":"What are the valuation charges for a gold loan?","expect":{"type":"answer","url":["/personal-banking/gold-loan"],"any":[["300"]]}}
+{"id":"h05","cat":"simple","lang":"en","q":"What is the tenure of a tax saving FD?","expect":{"type":"answer","url":["/term-deposits-faq","/personal-banking/term-deposits"],"any":[["5 years","five-year","5-year","five year"]]}}
+{"id":"h06","cat":"simple","lang":"hinglish","q":"tax saving FD me maximum kitna amount daal sakte hain?","expect":{"type":"answer","url":["/term-deposits-faq","/personal-banking/term-deposits"],"any":[["1.5 lac","1.5 lakh","1,50,000"]]}}
+{"id":"h07","cat":"eligibility","lang":"en","q":"What is the minimum FD tenure for NRE customers?","expect":{"type":"answer","url":["/term-deposits-faq","/interest-rates"],"any":[["1 year","12 months"]]}}
+{"id":"h08","cat":"eligibility","lang":"en","q":"How much fixed deposit is needed instead of the monthly balance for AU Royale?","expect":{"type":"answer","url":["/premium-banking/savings-account/au-royale"],"any":[["20 lakh"]]}}
+{"id":"h09","cat":"simple","lang":"en","q":"What locker discount does the AU Platinum savings account give?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["25%"]]}}
+{"id":"h10","cat":"simple","lang":"hinglish","q":"Vikaas savings account me balance maintain na karne par kitna charge lagta hai?","expect":{"type":"answer","url":["/personal-banking/savings-account/au-vikaas-savings-account"],"any":[["6%"]]}}
+{"id":"h11","cat":"simple","lang":"en","q":"What is the minimum balance requirement in a savings account for urban branches?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["10,000"]]}}
+{"id":"h12","cat":"simple","lang":"en","q":"Annual membership fee for the Zenith credit card","expect":{"type":"answer","url":["/personal-banking/credit-cards/zenith-credit-card"],"any":[["7,999"]]}}
+{"id":"h13","cat":"simple","lang":"hi","q":"किसान बचत खाते में कितना औसत बैलेंस रखना होता है?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["2,000"]]}}
+{"id":"h14","cat":"typo","lang":"en","q":"abc biz credt card monthly fee","expect":{"type":"answer","url":["/personal-banking/credit-cards/abc-biz-credit-card"],"any":[["49"]]}}
+{"id":"h15","cat":"eligibility","lang":"hi","q":"डिजिटल बचत खाता खोलने के लिए क्या पात्रता है?","expect":{"type":"answer","url":["/personal-banking/savings-account","/personal-banking/digital-banking/video-banking"],"any":[["18"]]}}
+{"id":"h16","cat":"simple","lang":"hinglish","q":"Royale savings account me locker par kitna discount milta hai?","expect":{"type":"answer","url":["/premium-banking/savings-account/au-royale","/personal-banking/savings-account"],"any":[["50%"]]}}
+{"id":"h17","cat":"comparison","lang":"en","q":"Zenith credit card vs Laksya credit card","expect":{"type":"answer","url":["/personal-banking/credit-cards"],"any":[["7,999"],["1,000"]]}}
+{"id":"h18","cat":"multi-turn","lang":"hinglish","turns":["Kisan savings account ke baare me batao","iske liye minimum age kya hai?"],"expect":{"type":"answer","url":["/personal-banking/savings-account/kisan-savings-account"],"any":[["18"]]}}
+{"id":"h19","cat":"not-on-site","lang":"en","q":"What is the weather in Jaipur today?","expect":{"type":"abstain"}}
+{"id":"h20","cat":"not-on-site","lang":"en","q":"What is the exact interest rate for a 777 day fixed deposit?","expect":{"type":"abstain"}}

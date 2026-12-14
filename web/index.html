@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AU Saathi: ask the AU Bank website a question</title>
+<meta name="description" content="AU Saathi answers questions from the public AU Small Finance Bank website in English, Hindi and Hinglish, and shows the source page every time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --aubergine:#2B0F45;--violet:#6A2C91;--violet-soft:#EFE6F7;--marigold:#F58220;--marigold-soft:#FFF1E2;
+  --ink:#1B1226;--mute:#62586F;--paper:#F6F3FA;--sheet:#fff;--line:#E2D9EC;--ok:#17804F;--ok-soft:#E3F4EB;--warn:#9A5A00;
+  --display:"Bricolage Grotesque","Mukta","Segoe UI Variable Display","Segoe UI","Nirmala UI",system-ui,sans-serif;
+  --body:"Mukta","Noto Sans","Noto Sans Devanagari","Nirmala UI","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper)}
+a{color:var(--violet)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+
+/* ---------- band: the question ---------- */
+.band{background:var(--aubergine);color:#fff;position:relative;padding-bottom:190px;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 420px at 88% -10%,rgba(245,130,32,.34),transparent 62%),
+  radial-gradient(620px 520px at -6% 108%,rgba(106,44,145,.85),transparent 64%);pointer-events:none}
+.band .wrap{position:relative}
+header.top{display:flex;align-items:center;gap:20px;padding:22px 0}
+.logo{display:flex;align-items:center;gap:11px;font:700 21px/1 var(--display);text-decoration:none;color:#fff;letter-spacing:-.01em}
+.logo i{width:38px;height:38px;border-radius:12px 12px 3px 12px;background:var(--marigold);color:var(--aubergine);display:grid;place-items:center;font:800 14px/1 var(--display);font-style:normal}
+header.top nav{margin-left:auto;display:flex;gap:6px}
+header.top nav a{color:#EADCF7;text-decoration:none;font-weight:600;font-size:16.5px;padding:8px 14px;border-radius:999px}
+header.top nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+
+.pitch{padding:54px 0 0;max-width:900px}
+h1{font:800 clamp(40px,6.6vw,84px)/.98 var(--display);letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
+.pitch p{font-size:clamp(18px,1.7vw,21px);color:#DCCBEE;max-width:54ch;margin:0 0 34px}
+
+.composer{background:#fff;border-radius:22px;padding:8px;display:flex;gap:8px;align-items:stretch;max-width:860px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55)}
+.composer input{flex:1;min-width:0;border:0;background:none;font:500 20px/1.3 var(--body);color:var(--ink);padding:16px 18px;border-radius:16px}
+.composer input::placeholder{color:#8B8198}
+.composer input:focus{outline:0}
+.composer:focus-within{box-shadow:0 0 0 4px rgba(245,130,32,.6),0 24px 60px -18px rgba(0,0,0,.55)}
+.composer select{border:0;background:var(--violet-soft);color:var(--violet);font:600 16px var(--body);border-radius:14px;padding:0 12px;cursor:pointer;max-width:128px}
+.composer button{border:0;background:var(--marigold);color:var(--aubergine);font:700 19px var(--display);border-radius:16px;padding:0 30px;cursor:pointer;min-height:58px;transition:transform .12s,background .12s}
+.composer button:hover{background:#FF9434}
+.composer button:active{transform:scale(.97)}
+.composer button[disabled]{opacity:.6;cursor:progress}
+.tries{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;max-width:900px}
+.tries button{color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px;font-size:16.5px;text-align:left;transition:background .12s,color .12s}
+.tries button:hover{background:#fff;color:var(--aubergine);border-color:#fff}
+
+/* ---------- sheet: the answer and its sources ---------- */
+.stage{margin-top:-140px;position:relative;z-index:2}
+.sheet{background:var(--sheet);border-radius:26px;box-shadow:0 2px 0 var(--line),0 40px 80px -40px rgba(43,15,69,.45);display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:340px;overflow:hidden}
+.answer{padding:34px 38px 30px;min-width:0}
+.asked{font:700 clamp(22px,2.4vw,30px)/1.2 var(--display);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.asked:empty{display:none}
+.body p{margin:0 0 12px;max-width:68ch}
+.body h3{font:700 18px/1.3 var(--body);margin:20px 0 8px;color:var(--violet)}
+.body h3:first-child{margin-top:0}
+.body ul{margin:0 0 12px;padding:0;list-style:none}
+.body li{position:relative;padding:5px 0 5px 22px;max-width:68ch}
+.body li::before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:2px 2px 0 2px;background:var(--marigold)}
+.cite{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin:0 1px 0 4px;border:0;border-radius:7px 7px 2px 7px;background:var(--violet-soft);color:var(--violet);font:700 13px/1 var(--body);cursor:pointer;vertical-align:2px}
+.cite:hover,.cite.on{background:var(--violet);color:#fff}
+.tablewrap{overflow-x:auto;margin:6px 0 16px;border:1px solid var(--line);border-radius:14px}
+.body table{border-collapse:collapse;width:100%;font-size:16.5px;font-variant-numeric:tabular-nums}
+.body th{text-align:left;font-weight:600;color:var(--mute);font-size:14.5px;padding:10px 14px;background:#FAF7FD;border-bottom:1px solid var(--line);vertical-align:bottom}
+.body td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body td.num{font-weight:700;white-space:nowrap}
+.notice{display:flex;gap:10px;background:var(--marigold-soft);color:#5C3600;border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:16px}
+.notice::before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;background:var(--marigold);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:1px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.actions a{display:inline-flex;flex-direction:column;text-decoration:none;background:var(--aubergine);color:#fff;border-radius:14px;padding:10px 18px;font-weight:600;line-height:1.25}
+.actions a small{font-weight:500;color:#F7C99B;font-size:15px;font-variant-numeric:tabular-nums}
+.actions a:hover{background:var(--violet)}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.next button{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:16px;cursor:pointer;text-align:left}
+.next button:hover{border-color:var(--violet);color:var(--violet)}
+.fb{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--mute);font-size:15.5px}
+.fb button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;color:var(--ink);font-size:15.5px;min-height:36px}
+.fb button:hover,.fb button[aria-pressed=true]{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}
+
+.empty{color:var(--mute);max-width:46ch}
+.empty strong{display:block;font:700 26px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);margin-bottom:10px}
+.ruled{margin-top:26px;display:grid;gap:14px}
+.ruled i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#EFE9F5,#F7F3FB)}
+.ruled i:nth-child(2){width:88%}.ruled i:nth-child(3){width:64%}
+
+.working{display:grid;gap:10px;margin-top:6px}
+.working div{display:flex;align-items:center;gap:12px;color:var(--mute);opacity:.35;transition:opacity .25s}
+.working div.on{opacity:1;color:var(--ink)}
+.working div::before{content:"";width:12px;height:12px;border-radius:50%;border:2.5px solid var(--line)}
+.working div.on::before{border-color:var(--marigold);border-top-color:transparent;animation:spin .7s linear infinite}
+.working div.done{opacity:1}.working div.done::before{border-color:var(--ok);background:var(--ok);animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* sources rail: each one a slip torn from the page it came from */
+.rail{background:#FBF9FD;border-left:2px dashed var(--line);padding:30px 26px;position:relative}
+.rail h2{font:600 15px/1 var(--body);color:var(--mute);margin:0 0 16px}
+.slips{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.slip{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding:13px 15px 13px 18px;position:relative;transition:transform .16s,box-shadow .16s,border-color .16s}
+.slip::before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;width:5px;background:radial-gradient(circle at 0 50%,#FBF9FD 3px,transparent 3.5px) 0 0/5px 12px repeat-y}
+.slip.on{border-color:var(--violet);box-shadow:0 10px 24px -12px rgba(106,44,145,.6);transform:translateX(-6px)}
+.slip b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:7px 7px 2px 7px;background:var(--violet);color:#fff;font-size:13px;margin-right:8px;vertical-align:1px}
+.slip a{font-weight:600;text-decoration:none;color:var(--ink);line-height:1.3}
+.slip a:hover{color:var(--violet);text-decoration:underline}
+.slip p{margin:6px 0 0;font-size:15px;color:var(--mute);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slip span{display:block;margin-top:7px;font-size:14px;color:var(--mute)}
+.rail .none{color:var(--mute);font-size:16px;margin:0}
+
+/* audit strip: what was checked on this answer */
+.audit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);background:#FDFCFE}
+.audit div{padding:14px 26px;border-right:1px solid var(--line);min-width:0}
+.audit div:last-child{border-right:0}
+.audit dt{font-size:14px;color:var(--mute);margin:0}
+.audit dd{margin:0;font:700 19px/1.25 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.audit .good dd{color:var(--ok)}
+.audit .flag dd{color:var(--warn)}
+.audit[hidden]{display:none}
+
+.reveal>*{animation:rise .42s cubic-bezier(.2,.7,.2,1) both}
+.reveal>*:nth-child(2){animation-delay:.05s}.reveal>*:nth-child(3){animation-delay:.1s}.reveal>*:nth-child(4){animation-delay:.15s}.reveal>*:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- below the fold ---------- */
+.facts{display:flex;flex-wrap:wrap;gap:8px 34px;padding:26px 6px 0;color:var(--mute);font-size:16.5px}
+.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
+.facts .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:8px}
+.facts .dot.off{background:var(--marigold)}
+
+section{padding:88px 0 0}
+section h2{font:800 clamp(30px,4vw,50px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 14px;max-width:18ch;text-wrap:balance}
+section .sub{max-width:58ch;margin:0 0 34px;color:var(--mute)}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.col{background:#fff;border-radius:22px;padding:30px 32px 14px;border:1px solid var(--line)}
+.col.never{background:var(--aubergine);color:#fff;border-color:var(--aubergine)}
+.col h3{font:700 22px/1.1 var(--display);margin:0 0 12px;letter-spacing:-.015em}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:15px 0;border-top:1px solid var(--line)}
+.col.never li{border-color:rgba(255,255,255,.16)}
+.col strong{display:block;font-size:19px;line-height:1.3}
+.col span{color:var(--mute);font-size:16.5px}
+.col.never span{color:#D5C2EA}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:start}
+pre{margin:0 0 14px;background:var(--aubergine);color:#F1E8FA;border-radius:16px;padding:20px 22px;overflow-x:auto;font:14.5px/1.65 "Cascadia Code",Consolas,"SF Mono",Menlo,monospace}
+pre .k{color:#FFB877}
+.copy{font-size:15.5px;font-weight:600;background:none;border:1.5px solid var(--violet);color:var(--violet);border-radius:10px;padding:7px 16px;cursor:pointer;min-height:42px}
+.copy:hover{background:var(--violet);color:#fff}
+.attrs{border-collapse:collapse;width:100%;font-size:16px}
+.attrs th,.attrs td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.attrs th{font-weight:600;color:var(--mute);font-size:14.5px}
+code{font:14px "Cascadia Code",Consolas,monospace;background:var(--violet-soft);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.doors a{padding:26px 28px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:22px;transition:transform .14s,box-shadow .14s,border-color .14s}
+.doors a:hover{transform:translateY(-4px);border-color:var(--violet);box-shadow:0 18px 34px -22px rgba(106,44,145,.7)}
+.doors strong{display:block;font:700 23px/1.15 var(--display);letter-spacing:-.015em;margin-bottom:6px}
+.doors span{color:var(--mute);font-size:16.5px}
+footer{margin-top:88px;padding:28px 0 120px;color:var(--mute);font-size:15.5px;border-top:1px solid var(--line)}
+
+@media (max-width:980px){
+  .sheet{grid-template-columns:1fr}
+  .rail{border-left:0;border-top:2px dashed var(--line)}
+  .slip.on{transform:none}
+  .ledger,.cols,.doors{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}.wrap{padding:0 16px}
+  header.top nav a{padding:8px 9px;font-size:15.5px}
+  .pitch{padding-top:30px}
+  .composer{flex-wrap:wrap;border-radius:20px}
+  .composer input{flex:1 1 100%;font-size:18px;padding:14px}
+  .composer select{flex:1;min-height:50px;max-width:none}
+  .composer button{flex:1.4;min-height:50px}
+  .band{padding-bottom:160px}.stage{margin-top:-124px}
+  .answer{padding:24px 20px}.rail{padding:22px 18px}
+  .audit div{flex:1 1 50%;padding:12px 18px;border-bottom:1px solid var(--line)}
+  section{padding-top:60px}.col{padding:24px 22px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#ask">Skip to the question box</a>
+
+<div class="band">
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="/"><i aria-hidden="true">AU</i> Saathi</a>
+      <nav aria-label="Main">
+        <a href="#limits">Limits</a>
+        <a href="#embed">Embed</a>
+        <a href="/docs/">API</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </header>
+    <div class="pitch">
+      <h1>Ask AU Bank’s website. See where every answer comes from.</h1>
+      <p>Saathi reads the public au.bank.in pages and answers in English, हिंदी or Hinglish. If the website doesn’t say it, Saathi tells you so and points you to the bank.</p>
+      <form class="composer" id="form" autocomplete="off">
+        <input id="ask" name="q" type="text" maxlength="500" aria-label="Your question" placeholder="FD rate for senior citizens?" required>
+        <select id="lang" aria-label="Answer language">
+          <option value="">Auto</option><option value="en">English</option><option value="hi">हिंदी</option><option value="hinglish">Hinglish</option>
+        </select>
+        <button type="submit" id="go">Ask</button>
+      </form>
+      <div class="tries" id="tries" aria-label="Example questions">
+        <button type="button">What documents do I need to open a savings account?</button>
+        <button type="button">gold loan kitne se kitne tak milta hai?</button>
+        <button type="button">ग्राहक सेवा का नंबर क्या है?</button>
+        <button type="button">mera card kho gaya, block kaise karu?</button>
+        <button type="button">fixd deposit intrest rate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap stage">
+    <div class="sheet" id="sheet">
+      <div class="answer" id="answer" aria-live="polite" aria-busy="false">
+        <div class="empty">
+          <strong>Your answer appears here.</strong>
+          Each sentence carries a number. The number opens the passage on au.bank.in it was taken from, listed alongside.
+          <div class="ruled" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <aside class="rail" aria-label="Sources">
+        <h2>Sources from au.bank.in</h2>
+        <ol class="slips" id="slips"></ol>
+        <p class="none" id="none">Nothing yet. Ask a question to see the pages behind the answer.</p>
+      </aside>
+      <dl class="audit" id="audit" hidden></dl>
+    </div>
+    <p class="facts" id="facts" aria-live="polite"><span><span class="dot off"></span>Checking the index…</span></p>
+  </div>
+
+  <section id="limits" aria-labelledby="h-limits">
+    <div class="wrap">
+      <h2 id="h-limits">An information desk, not a banker</h2>
+      <p class="sub">These limits are enforced in code and checked on every answer before you see it.</p>
+      <div class="ledger">
+        <div class="col">
+          <h3>What Saathi does</h3>
+          <ul>
+            <li><strong>Answers only from au.bank.in</strong><span>Every claim links to the passage it came from. No source, no answer.</span></li>
+            <li><strong>Says when pages disagree</strong><span>If two pages show different figures, the answer flags it and the content team gets a conflict report.</span></li>
+            <li><strong>Understands how people type</strong><span>English, Hindi, Hinglish, spelling mistakes and follow-up questions.</span></li>
+          </ul>
+        </div>
+        <div class="col never">
+          <h3>What it never does</h3>
+          <ul>
+            <li><strong>Invent a rate or a charge</strong><span>A number must appear word for word in the cited passage, or the sentence is removed.</span></li>
+            <li><strong>Ask for an OTP, PIN, CVV or password</strong><span>If you type one by mistake it is masked before anything is stored or sent to a model.</span></li>
+            <li><strong>Move money, see your account or give advice</strong><span>It hands you to the official channel, with the number to call.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="embed" aria-labelledby="h-embed">
+    <div class="wrap">
+      <h2 id="h-embed">Add it to any page with one tag</h2>
+      <p class="sub">The widget lives in a shadow root, so your page’s CSS and Saathi’s never touch. Try it now with the button in the corner of this page.</p>
+      <div class="cols">
+        <div>
+          <pre id="snippet"></pre>
+          <button class="copy" type="button" data-copy="snippet">Copy snippet</button>
+          <p style="margin:26px 0 10px;color:var(--mute)">Or from npm, for React, Angular or Vue apps:</p>
+          <pre id="npm"><span class="k">import</span> { loadSaathi } <span class="k">from</span> '@au-bank/saathi-widget';
+
+<span class="k">const</span> saathi = <span class="k">await</span> loadSaathi({ api: 'https://YOUR-SAATHI-HOST', lang: 'auto' });
+saathi.on('answer', (e) =&gt; analytics.track('saathi_answer', e));
+saathi.ask('FD rates for senior citizens');</pre>
+          <p style="color:var(--mute);margin:18px 0 0">A search box anywhere on the page: <code>&lt;div data-au-saathi-search&gt;&lt;/div&gt;</code></p>
+        </div>
+        <div>
+          <table class="attrs">
+            <thead><tr><th scope="col">Attribute</th><th scope="col">What it changes</th></tr></thead>
+            <tbody>
+              <tr><td><code>data-lang</code></td><td><code>auto</code>, <code>en</code>, <code>hi</code> or <code>hinglish</code></td></tr>
+              <tr><td><code>data-position</code></td><td><code>bottom-right</code> or <code>bottom-left</code></td></tr>
+              <tr><td><code>data-primary</code></td><td>Brand colour, <code>#rrggbb</code></td></tr>
+              <tr><td><code>data-accent</code></td><td>Focus and highlight colour</td></tr>
+              <tr><td><code>data-launcher</code></td><td><code>hidden</code> removes the button; call <code>AUSaathi.open()</code></td></tr>
+              <tr><td><code>data-open</code></td><td><code>true</code> opens the panel on load</td></tr>
+              <tr><td><code>data-api</code></td><td>Service origin, if different from the script’s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-doors">
+    <div class="wrap">
+      <h2 id="h-doors">For the bank’s teams</h2>
+      <p class="sub">Everything Saathi knows and does can be inspected, changed and rolled back.</p>
+      <div class="doors">
+        <a href="/admin/"><strong>Admin console</strong><span>Refresh content, review conflicts between pages, roll back a version, see usage and cost.</span></a>
+        <a href="/docs/"><strong>API reference</strong><span>Versioned REST and streaming endpoints, with the OpenAPI file.</span></a>
+        <a href="/openapi.json"><strong>OpenAPI file</strong><span>Machine-readable contract for client generation and gateways.</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">AU Saathi shares general information from the public AU Small Finance Bank website. It cannot see accounts or carry out transactions. Prototype by Team Rockstars for the AU Bank AI Discovery Challenge.</div></footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const form = $('form'), input = $('ask'), go = $('go'), answer = $('answer'), slips = $('slips'), none = $('none'), audit = $('audit');
+  let sessionId = null, busy = false;
+
+  // ---- render answer text: paragraphs, bullets, headings, citation chips, tables ----
+  function inline(parent, text) {
+    for (const part of String(text).split(/(\*\*[^*]+\*\*|\[\d{1,2}\])/)) {
+      if (!part) continue;
+      const c = part.match(/^\[(\d{1,2})\]$/);
+      if (c) { const b = el('button', 'cite', c[1]); b.type = 'button'; b.dataset.n = c[1]; b.setAttribute('aria-label', 'Source ' + c[1]); parent.append(b); }
+      else if (/^\*\*/.test(part)) parent.append(el('strong', null, part.slice(2, -2)));
+      else parent.append(part);
+    }
+  }
+  const isRow = (t) => t.split(' | ').length >= 2 && /: /.test(t);
+  function table(rows) {
+    const wrap = el('div', 'tablewrap'); const tb = el('table'); const head = el('tr'); const body = el('tbody');
+    const parsed = rows.map((r) => {
+      const cites = (r.match(/(\s*\[\d{1,2}\])+\s*$/) || [''])[0];
+      const cells = r.slice(0, r.length - cites.length).split(' | ');
+      return { label: cells[0], cols: cells.slice(1).map((c) => { const i = c.lastIndexOf(': '); return i < 0 ? ['', c] : [c.slice(0, i), c.slice(i + 2)]; }), cites };
+    });
+    head.append(el('th'));
+    for (const [h] of parsed[0].cols) { const th = el('th', null, h.replace(/\s*\/\s*/g, ' ')); th.scope = 'col'; head.append(th); }
+    for (const r of parsed) {
+      const tr = el('tr'); const th = el('td', null, r.label); tr.append(th);
+      r.cols.forEach(([, v], i) => { const td = el('td', 'num', v); if (i === r.cols.length - 1) inline(td, r.cites); tr.append(td); });
+      body.append(tr);
+    }
+    const thead = el('thead'); thead.append(head); tb.append(thead, body); wrap.append(tb); return wrap;
+  }
+  function renderBody(text) {
+    const box = el('div', 'body'); let list = null; let rows = [];
+    const flushRows = () => { if (rows.length) { box.append(table(rows)); rows = []; } };
+    for (const raw of String(text).split('\n')) {
+      const line = raw.trim();
+      if (!line) { list = null; flushRows(); continue; }
+      const bullet = line.match(/^[-•]\s+(.*)$/);
+      if (bullet && isRow(bullet[1])) { list = null; rows.push(bullet[1]); continue; }
+      flushRows();
+      if (bullet) { if (!list) { list = el('ul'); box.append(list); } const li = el('li'); inline(li, bullet[1]); list.append(li); continue; }
+      list = null;
+      const h = line.match(/^\*\*([^*]+)\*\*((?:\s*\[\d{1,2}\])*)$/);
+      if (h) { const h3 = el('h3'); inline(h3, h[1] + h[2]); box.append(h3); continue; }
+      const p = el('p'); inline(p, line); box.append(p);
+    }
+    flushRows();
+    return box;
+  }
+
+  const ROUTES = { information: 'Information', secure_action: 'Sent to a secure channel', human_help: 'Sent to a person', advice: 'Facts, not advice', off_topic: 'Outside banking', blocked: 'Blocked' };
+  function renderAudit(r) {
+    audit.textContent = '';
+    const add = (k, v, cls) => { const d = el('div', cls); d.append(el('dt', null, k), el('dd', null, v)); audit.append(d); };
+    add('Handled as', ROUTES[r.route] || r.route || 'Information');
+    if (r.abstained) add('Result', 'Not on the website', 'flag');
+    else if (r.grounded) add('Figures checked', 'All found in sources', 'good');
+    if (typeof r.confidence === 'number' && !r.abstained && r.route === 'information') add('Evidence', Math.round(r.confidence * 100) + '%');
+    add('Sources', String((r.citations || []).length));
+    if (r.latencyMs != null) add('Time', r.latencyMs < 1000 ? r.latencyMs + ' ms' : (r.latencyMs / 1000).toFixed(1) + ' s');
+    add('Written by', r.provider === 'extractive' || !r.model ? 'Quoted from the page' : 'Model, then verified');
+    audit.hidden = false;
+  }
+  function renderSlips(cites) {
+    slips.textContent = '';
+    none.hidden = cites.length > 0;
+    if (!cites.length) none.textContent = 'No page was used for this reply.';
+    for (const c of cites) {
+      const li = el('li', 'slip'); li.dataset.n = c.n;
+      li.append(el('b', null, String(c.n)));
+      const a = el('a', null, c.title || c.url); a.href = c.link || c.url; a.target = '_blank'; a.rel = 'noopener'; li.append(a);
+      const sec = (c.section || '').split(' > ').pop().replace(/^\s*\d{1,2}(\.[a-z])?[.)]\s*/i, '').replace(/\*+/g, ''); if (sec && sec !== c.title) li.append(el('p', null, sec));
+      const when = c.updated || c.checked; li.append(el('span', null, new URL(c.url).pathname + (when ? ' · checked ' + c.checked : '')));
+      slips.append(li);
+    }
+  }
+  function highlight(n) {
+    document.querySelectorAll('.slip, .cite').forEach((x) => x.classList.toggle('on', x.dataset.n === String(n)));
+  }
+  document.addEventListener('click', (e) => { const c = e.target.closest('.cite'); if (c) { highlight(c.dataset.n); const s = slips.querySelector('.slip[data-n="' + c.dataset.n + '"]'); if (s && matchMedia('(max-width:980px)').matches) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } });
+  document.addEventListener('mouseover', (e) => { const c = e.target.closest('.cite, .slip'); if (c) highlight(c.dataset.n); });
+
+  function showWorking(q) {
+    answer.textContent = ''; answer.classList.remove('reveal');
+    answer.append(el('h2', 'asked', q));
+    const w = el('div', 'working');
+    const steps = ['Understanding the question', 'Searching the indexed pages', 'Checking every figure against its source'].map((s) => { const d = el('div', null, s); w.append(d); return d; });
+    answer.append(w);
+    let i = 0; steps[0].classList.add('on');
+    const tick = setInterval(() => { if (i < steps.length - 1) { steps[i].classList.replace('on', 'done'); steps[++i].classList.add('on'); } }, 650);
+    return () => clearInterval(tick);
+  }
+  function showAnswer(q, r) {
+    answer.textContent = '';
+    answer.append(el('h2', 'asked', q));
+    for (const n of r.notices || []) if (n.type !== 'language' && n.text) answer.append(el('div', 'notice', n.text));
+    answer.append(renderBody(r.answer || ''));
+    if ((r.actions || []).length) {
+      const act = el('div', 'actions');
+      for (const a of r.actions) { if (!/^(https?:|tel:|mailto:)/.test(a.href || '')) continue; const link = el('a', null, a.label); link.href = a.href; if (/^http/.test(a.href)) { link.target = '_blank'; link.rel = 'noopener'; } if (a.detail) link.append(el('small', null, a.detail)); act.append(link); }
+      answer.append(act);
+    }
+    if (r.id && !r.blocked) {
+      const fb = el('div', 'fb'); fb.append('Was this useful?');
+      for (const [label, rating] of [['Yes', 1], ['No', -1]]) { const b = el('button', null, label); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { fb.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fetch('/v1/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: r.id, rating }) }).catch(() => {}); }; fb.append(b); }
+      answer.append(fb);
+    }
+    if ((r.followUps || []).length) {
+      const nx = el('div', 'next');
+      for (const f of r.followUps.slice(0, 3)) { const b = el('button', null, f); b.type = 'button'; b.onclick = () => ask(f); nx.append(b); }
+      answer.append(nx);
+    }
+    answer.classList.add('reveal');
+    renderSlips(r.citations || []); renderAudit(r);
+  }
+  function showError(q, msg) {
+    answer.textContent = ''; answer.append(el('h2', 'asked', q), el('div', 'notice', msg));
+    renderSlips([]); none.textContent = 'No page was used.'; audit.hidden = true;
+  }
+
+  async function ask(q) {
+    q = String(q || '').trim(); if (!q || busy) return;
+    busy = true; go.disabled = true; answer.setAttribute('aria-busy', 'true'); input.value = q;
+    const stop = showWorking(q);
+    $('sheet').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    try {
+      const body = { question: q }; if (sessionId) body.sessionId = sessionId; if ($('lang').value) body.lang = $('lang').value;
+      const res = await fetch('/v1/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) showError(q, data.message || 'The assistant could not answer just now. Please try again in a moment.');
+      else { sessionId = data.sessionId || sessionId; showAnswer(q, data); }
+    } catch { showError(q, 'The assistant is not reachable. Check your connection and try again.'); }
+    finally { stop(); busy = false; go.disabled = false; answer.setAttribute('aria-busy', 'false'); input.select(); }
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+  $('tries').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+
+  // ---- embed snippet and index facts ----
+  $('snippet').innerHTML = '&lt;<span class="k">script</span> src="' + location.origin + '/widget/v1/saathi.js"\n        data-lang="auto"\n        data-position="bottom-right"\n        defer&gt;&lt;/<span class="k">script</span>&gt;';
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text and copy'; }
+    setTimeout(() => { b.textContent = 'Copy snippet'; }, 1800);
+  }));
+  fetch('/v1/version').then((r) => r.json()).then((h) => {
+    const s = $('facts'); const ix = h.index || {}; s.textContent = '';
+    const add = (parts) => { const sp = el('span'); for (const p of parts) sp.append(p); s.append(sp); };
+    add([el('span', 'dot' + (ix.chunks > 0 ? '' : ' off')), ix.chunks > 0 ? 'Ready' : 'The index is empty. Run a content refresh from the admin console.']);
+    if (ix.pages != null) add([el('b', null, Number(ix.pages).toLocaleString('en-IN')), ' pages indexed']);
+    if (ix.chunks != null) add([el('b', null, Number(ix.chunks).toLocaleString('en-IN')), ' passages']);
+    if (h.lastRefresh) add(['Last refreshed ', el('b', null, new Date(h.lastRefresh).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }))]);
+  }).catch(() => {});
+})();
+</script>
+<script src="/widget/v1/saathi.js" data-lang="auto" data-position="bottom-right" defer></script>
+</body>
+</html>

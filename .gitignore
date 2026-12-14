@@ -1,0 +1,11 @@
+node_modules/
+data/
+.env
+widget/dist/
+*.log
+
+# archives and local secrets: never commit (a.zip holds a copy of .env and data/admin.key)
+*.zip
+*.key
+.env.*
+!.env.example

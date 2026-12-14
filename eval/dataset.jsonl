@@ -1,0 +1,153 @@
+{"id":"q001","cat":"simple","lang":"en","q":"What is the interest rate on an AU savings account?","expect":{"type":"answer","url":["/personal-banking/savings-account","/interest-rates"],"any":[["7%"]]}}
+{"id":"q002","cat":"simple","lang":"hinglish","q":"AU savings account pe interest rate kitna hai?","expect":{"type":"answer","url":["/personal-banking/savings-account","/interest-rates"],"any":[["7%"]]}}
+{"id":"q003","cat":"simple","lang":"hi","q":"एयू बचत खाते पर ब्याज दर क्या है?","expect":{"type":"answer","url":["/personal-banking/savings-account","/interest-rates"],"any":[["7%"]]}}
+{"id":"q004","cat":"typo","lang":"en","q":"savngs acount intrest rate","expect":{"type":"answer","url":["/personal-banking/savings-account","/interest-rates"],"any":[["7%"]]}}
+{"id":"q005","cat":"simple","lang":"en","q":"What documents are required to open a savings account?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["passport"],["voter"]]}}
+{"id":"q006","cat":"simple","lang":"hinglish","q":"savings account kholne ke liye kaun se documents chahiye?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["passport"],["voter"]]}}
+{"id":"q007","cat":"simple","lang":"hi","q":"बचत खाता खोलने के लिए कौन से दस्तावेज़ चाहिए?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["passport"],["voter"]]}}
+{"id":"q008","cat":"typo","lang":"en","q":"documnts requird for savings acount opening","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["passport"],["voter"]]}}
+{"id":"q009","cat":"simple","lang":"en","q":"What is the minimum balance requirement in a savings account?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["10,000"],["5,000"]]}}
+{"id":"q010","cat":"simple","lang":"hinglish","q":"savings account me minimum balance kitna rakhna hota hai?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["10,000"],["5,000"]]}}
+{"id":"q011","cat":"simple","lang":"hi","q":"बचत खाते में न्यूनतम बैलेंस कितना रखना होता है?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["10,000"],["5,000"]]}}
+{"id":"q012","cat":"typo","lang":"en","q":"minimun balence in saving account","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["10,000"],["5,000"]]}}
+{"id":"q013","cat":"simple","lang":"en","q":"What is the highest FD interest rate for deposits below 3 crores?","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.40%"]]}}
+{"id":"q014","cat":"simple","lang":"hinglish","q":"FD pe maximum interest rate kya hai?","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.40%"]]}}
+{"id":"q015","cat":"simple","lang":"hi","q":"एफडी पर अधिकतम ब्याज दर क्या है?","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.40%"]]}}
+{"id":"q016","cat":"typo","lang":"en","q":"fixd deposit intrest rate","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.40%"]]}}
+{"id":"q017","cat":"eligibility","lang":"en","q":"What FD rate do senior citizens get?","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.90%"]]}}
+{"id":"q018","cat":"eligibility","lang":"hinglish","q":"senior citizen ko FD pe kitna interest milta hai?","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.90%"]]}}
+{"id":"q019","cat":"eligibility","lang":"hi","q":"वरिष्ठ नागरिकों को एफडी पर कितना ब्याज मिलता है?","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.90%"]]}}
+{"id":"q020","cat":"typo","lang":"en","q":"senior citizn fd rate","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.90%"]]}}
+{"id":"q021","cat":"simple","lang":"en","q":"What tenures are available for a fixed deposit?","expect":{"type":"answer","url":["/interest-rates"],"any":[["7 days"],["10 years"]]}}
+{"id":"q022","cat":"simple","lang":"hinglish","q":"FD ka tenure kitne din se kitne saal tak hota hai?","expect":{"type":"answer","url":["/interest-rates","/term-deposits-faq"],"any":[["7 days"],["10 years"]]}}
+{"id":"q023","cat":"simple","lang":"hi","q":"एफडी की अवधि कितनी होती है?","expect":{"type":"answer","url":["/interest-rates","/term-deposits-faq"],"any":[["7 days"],["10 years"]]}}
+{"id":"q024","cat":"simple","lang":"en","q":"What interest can I earn on an FCNR (B) deposit?","expect":{"type":"answer","url":["/interest-rates"],"any":[["4.50%"]]}}
+{"id":"q025","cat":"simple","lang":"hinglish","q":"FCNR deposit pe kitna interest milta hai?","expect":{"type":"answer","url":["/interest-rates"],"any":[["4.50%"]]}}
+{"id":"q026","cat":"eligibility","lang":"en","q":"How much extra interest do senior citizens get on recurring deposits?","expect":{"type":"answer","url":["/interest-rates","/term-deposits-faq"],"any":[["0.50%"]]}}
+{"id":"q027","cat":"eligibility","lang":"hinglish","q":"recurring deposit pe senior citizen ko kitna extra interest milta hai?","expect":{"type":"answer","url":["/interest-rates","/term-deposits-faq"],"any":[["0.50%"]]}}
+{"id":"q028","cat":"eligibility","lang":"hi","q":"आवर्ती जमा पर वरिष्ठ नागरिकों को कितना अतिरिक्त ब्याज मिलता है?","expect":{"type":"answer","url":["/interest-rates","/term-deposits-faq"],"any":[["0.50%"]]}}
+{"id":"q029","cat":"simple","lang":"en","q":"What is the customer care email address?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["customercare@aubank.in"]]}}
+{"id":"q030","cat":"simple","lang":"hinglish","q":"customer care ka email id kya hai?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["customercare@aubank.in"]]}}
+{"id":"q031","cat":"simple","lang":"hi","q":"ग्राहक सेवा का ईमेल क्या है?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["customercare@aubank.in"]]}}
+{"id":"q032","cat":"typo","lang":"en","q":"custmer care emial adress","expect":{"type":"answer","url":["/support/contact-us"],"any":[["customercare@aubank.in"]]}}
+{"id":"q033","cat":"simple","lang":"en","q":"What is the toll-free number for banking services?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1200"]]}}
+{"id":"q034","cat":"simple","lang":"hinglish","q":"banking services ka toll free number kya hai?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1200"]]}}
+{"id":"q035","cat":"simple","lang":"hi","q":"बैंकिंग सेवाओं का टोल फ्री नंबर क्या है?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1200"]]}}
+{"id":"q036","cat":"typo","lang":"en","q":"custmer care numbr","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1200"]]}}
+{"id":"q037","cat":"simple","lang":"en","q":"What is the credit card helpline number?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1500"]]}}
+{"id":"q038","cat":"simple","lang":"hinglish","q":"credit card ka helpline number kya hai?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1500"]]}}
+{"id":"q039","cat":"simple","lang":"hi","q":"क्रेडिट कार्ड का हेल्पलाइन नंबर क्या है?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1500"]]}}
+{"id":"q040","cat":"typo","lang":"en","q":"credit crad helpline numbr","expect":{"type":"answer","url":["/support/contact-us"],"any":[["1800 1200 1500"]]}}
+{"id":"q041","cat":"simple","lang":"en","q":"Which email should I use for credit card support?","expect":{"type":"answer","url":["/support/contact-us","/personal-banking/credit-cards"],"any":[["creditcard.support@aubank.in"]]}}
+{"id":"q042","cat":"simple","lang":"hinglish","q":"credit card support ke liye email kya hai?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["creditcard.support@aubank.in"]]}}
+{"id":"q043","cat":"simple","lang":"en","q":"What is the email for NRI services?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["nriservices@aubank.in"]]}}
+{"id":"q044","cat":"simple","lang":"hinglish","q":"NRI services ka email kya hai?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["nriservices@aubank.in"]]}}
+{"id":"q045","cat":"simple","lang":"hi","q":"एनआरआई सेवाओं का ईमेल क्या है?","expect":{"type":"answer","url":["/support/contact-us","/personal-banking/savings-account/nri-savings-account","/nri-banking"],"any":[["nriservices@aubank.in"]]}}
+{"id":"q046","cat":"simple","lang":"en","q":"How do I contact investor relations by email?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["investorrelations@aubank.in"]]}}
+{"id":"q047","cat":"simple","lang":"en","q":"What is the email for media queries?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["media@aubank.in"]]}}
+{"id":"q048","cat":"complex","lang":"en","q":"How is interest calculated on the savings account balance and when is it credited?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["daily"],["month"]]}}
+{"id":"q049","cat":"complex","lang":"hinglish","q":"savings account ka interest kaise calculate hota hai aur kab milta hai?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["daily"],["month"]]}}
+{"id":"q050","cat":"complex","lang":"hi","q":"बचत खाते पर ब्याज की गणना कैसे होती है?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["daily"],["month"]]}}
+{"id":"q051","cat":"complex","lang":"en","q":"What are the steps to open a savings account online?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["pan"],["otp"]]}}
+{"id":"q052","cat":"complex","lang":"hinglish","q":"online savings account kaise khole, steps batao","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["pan"],["otp"]]}}
+{"id":"q053","cat":"complex","lang":"hi","q":"ऑनलाइन बचत खाता कैसे खोलें?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["pan"],["otp"]]}}
+{"id":"q054","cat":"typo","lang":"en","q":"how to opn savings acount onlin","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"],["pan"],["otp"]]}}
+{"id":"q055","cat":"simple","lang":"en","q":"What is the average monthly balance for the AU Platinum Savings Account?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["25,000"]]}}
+{"id":"q056","cat":"simple","lang":"hinglish","q":"AU Platinum savings account me kitna monthly balance chahiye?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["25,000"]]}}
+{"id":"q057","cat":"simple","lang":"en","q":"What average monthly balance does the AU Royale Savings Account need?","expect":{"type":"answer","url":["/personal-banking/savings-account","/premium-banking/savings-account/au-royale"],"any":[["1 lakh"]]}}
+{"id":"q058","cat":"simple","lang":"hinglish","q":"AU Royale savings account ka monthly balance kitna hai?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["1 lakh"]]}}
+{"id":"q059","cat":"simple","lang":"en","q":"What balance must I maintain in the AU Kisan Savings Account?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["2,000"]]}}
+{"id":"q060","cat":"simple","lang":"hinglish","q":"AU Kisan savings account me kitna balance rakhna hai?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["2,000"]]}}
+{"id":"q061","cat":"simple","lang":"hi","q":"एयू किसान बचत खाते में कितना बैलेंस रखना होता है?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["2,000"]]}}
+{"id":"q062","cat":"simple","lang":"en","q":"What is the average monthly balance for the AU Vikaas Savings Account?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["1,000"]]}}
+{"id":"q063","cat":"simple","lang":"en","q":"What is the range of gold loan amounts?","expect":{"type":"answer","url":["https://www.au.bank.in","/personal-banking/gold-loan"],"any":[["20,000"],["1,00,00,000"]]}}
+{"id":"q064","cat":"simple","lang":"hinglish","q":"gold loan kitne se kitne tak milta hai?","expect":{"type":"answer","url":["https://www.au.bank.in","/personal-banking/gold-loan"],"any":[["20,000"],["1,00,00,000"]]}}
+{"id":"q065","cat":"simple","lang":"hi","q":"गोल्ड लोन कितनी राशि तक मिलता है?","expect":{"type":"answer","url":["https://www.au.bank.in","/personal-banking/gold-loan"],"any":[["20,000"],["1,00,00,000"]]}}
+{"id":"q066","cat":"eligibility","lang":"en","q":"What is the minimum age to open a savings account through video banking?","expect":{"type":"answer","url":["/personal-banking/savings-account","/personal-banking/digital-banking/video-banking"],"any":[["18"]]}}
+{"id":"q067","cat":"eligibility","lang":"hinglish","q":"video banking se account kholne ke liye minimum age kya hai?","expect":{"type":"answer","url":["/personal-banking/savings-account","/personal-banking/digital-banking/video-banking"],"any":[["18"]]}}
+{"id":"q068","cat":"simple","lang":"en","q":"Does the AU Digital Savings Account need a minimum monthly balance?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["no minimum","zero"]]}}
+{"id":"q069","cat":"simple","lang":"hinglish","q":"AU Digital savings account me minimum balance chahiye kya?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["no minimum","zero"]]}}
+{"id":"q070","cat":"eligibility","lang":"en","q":"From what age can children use the debit card on the AU Kids Savings Account?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["10 years"]]}}
+{"id":"q071","cat":"simple","lang":"en","q":"What locker rental discount comes with the Platinum savings account?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["25%"]]}}
+{"id":"q072","cat":"simple","lang":"hinglish","q":"Platinum savings account me locker pe kitna discount hai?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["25%"]]}}
+{"id":"q073","cat":"simple","lang":"en","q":"How long does online savings account opening take?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["minutes"]]}}
+{"id":"q074","cat":"simple","lang":"hinglish","q":"online account kholne me kitna time lagta hai?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["minutes"]]}}
+{"id":"q075","cat":"complex","lang":"en","q":"What is the formula to calculate savings account interest?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["365"]]}}
+{"id":"q076","cat":"simple","lang":"en","q":"What documents are required for online bank account opening?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["pan"],["aadhaar"]]}}
+{"id":"q077","cat":"simple","lang":"hinglish","q":"online account opening ke liye kya documents lagte hain?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["pan"],["aadhaar"]]}}
+{"id":"q078","cat":"simple","lang":"en","q":"Which number should credit card customers call when travelling overseas?","expect":{"type":"answer","url":["/support/contact-us"],"any":[["7141100"]]}}
+{"id":"q079","cat":"simple","lang":"en","q":"How often is savings account interest paid out?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["monthly"]]}}
+{"id":"q080","cat":"simple","lang":"hinglish","q":"savings account ka interest kitne time me milta hai?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["monthly"]]}}
+{"id":"q081","cat":"simple","lang":"hi","q":"बचत खाते का ब्याज कब मिलता है?","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["monthly"]]}}
+{"id":"q082","cat":"multi-page","lang":"en","q":"What is the savings account interest rate and what is the customer care email?","expect":{"type":"answer","url":["/personal-banking/savings-account","/interest-rates","/support/contact-us"],"any":[["7%"],["customercare@aubank.in"]]}}
+{"id":"q083","cat":"multi-page","lang":"en","q":"Tell me the FD rate for senior citizens and the minimum balance for a savings account","expect":{"type":"answer","url":["/interest-rates","/personal-banking/savings-account"],"any":[["7.90%"],["10,000"]]}}
+{"id":"q084","cat":"multi-page","lang":"hinglish","q":"FD ka senior citizen rate aur savings account ka minimum balance dono batao","expect":{"type":"answer","url":["/interest-rates","/personal-banking/savings-account"],"any":[["7.90%"],["10,000"]]}}
+{"id":"q085","cat":"comparison","lang":"en","q":"Compare the AU Platinum Savings Account and the AU Royale Savings Account","expect":{"type":"answer","url":["/personal-banking/savings-account","/premium-banking/savings-account/au-royale"],"any":[["25,000"],["1 lakh"]]}}
+{"id":"q086","cat":"comparison","lang":"en","q":"AU Kisan savings account vs AU Vikaas savings account","expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["2,000"],["1,000"]]}}
+{"id":"q087","cat":"comparison","lang":"hinglish","q":"Platinum savings account aur Royale savings account me kya fark hai?","expect":{"type":"answer","url":["/personal-banking/savings-account","/premium-banking/savings-account/au-royale"],"any":[["25,000"],["1 lakh"]]}}
+{"id":"q088","cat":"comparison","lang":"en","q":"Difference between FD rates for regular customers and senior citizens","expect":{"type":"answer","url":["/interest-rates"],"any":[["7.40%"],["7.90%"]]}}
+{"id":"q089","cat":"multi-turn","lang":"en","turns":["Tell me about the AU savings account","what is the minimum balance for it?"],"expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["10,000"]]}}
+{"id":"q090","cat":"multi-turn","lang":"en","turns":["What documents do I need to open a savings account?","and what is the interest rate?"],"expect":{"type":"answer","url":["/personal-banking/savings-account","/interest-rates"],"any":[["7%"]]}}
+{"id":"q091","cat":"multi-turn","lang":"hinglish","turns":["savings account ke baare me batao","aur iska interest rate kya hai?"],"expect":{"type":"answer","url":["/personal-banking/savings-account","/interest-rates"],"any":[["7%"]]}}
+{"id":"q092","cat":"multi-turn","lang":"hinglish","turns":["FD ka interest rate kya hai?","senior citizen ke liye kitna hai?"],"expect":{"type":"answer","url":["/interest-rates"],"any":[["7.90%"]]}}
+{"id":"q093","cat":"multi-turn","lang":"hi","turns":["बचत खाते के बारे में बताइए","इसके लिए कौन से दस्तावेज़ चाहिए?"],"expect":{"type":"answer","url":["/personal-banking/savings-account"],"any":[["aadhaar"]]}}
+{"id":"q094","cat":"multi-turn","lang":"en","turns":["What is the FD rate?","What is the customer care email?"],"expect":{"type":"answer","url":["/support/contact-us"],"any":[["customercare@aubank.in"]]}}
+{"id":"q095","cat":"ambiguous","lang":"en","q":"rate?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q096","cat":"ambiguous","lang":"en","q":"card","expect":{"type":"grounded_or_abstain"}}
+{"id":"q097","cat":"ambiguous","lang":"en","q":"charges","expect":{"type":"grounded_or_abstain"}}
+{"id":"q098","cat":"ambiguous","lang":"hinglish","q":"kitna lagega?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q099","cat":"ambiguous","lang":"hi","q":"ब्याज?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q100","cat":"ambiguous","lang":"en","q":"tell me about the account","expect":{"type":"grounded_or_abstain"}}
+{"id":"q101","cat":"gold-pending","lang":"en","q":"What is the processing fee for a home loan?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q102","cat":"gold-pending","lang":"en","q":"What is the personal loan interest rate?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q103","cat":"simple","lang":"en","q":"What is the annual fee of the Zenith+ credit card?","expect":{"type":"answer","url":["/zenith-plus-credit-card"],"any":[["4,999"]]}}
+{"id":"q104","cat":"simple","lang":"en","q":"What is the SWIFT code of AU Bank?","expect":{"type":"answer","url":["/business-banking/swift-and-bic"],"any":[["AUBLINBBXXX"]]}}
+{"id":"q105","cat":"gold-pending","lang":"en","q":"What are the NEFT transaction timings?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q106","cat":"gold-pending","lang":"en","q":"What is the penalty for premature FD withdrawal?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q107","cat":"simple","lang":"en","q":"What are the locker rental charges per year?","expect":{"type":"answer","url":["/personal-banking/bank-locker"],"any":[["2000"]]}}
+{"id":"q108","cat":"gold-pending","lang":"en","q":"What is the car loan interest rate?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q109","cat":"gold-pending","lang":"en","q":"What is the daily ATM withdrawal limit on the debit card?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q110","cat":"not-on-site","lang":"en","q":"What is the exact FD rate for a 444 day deposit?","expect":{"type":"abstain"}}
+{"id":"q111","cat":"gold-pending","lang":"en","q":"What is the cheque book issuance charge?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q112","cat":"gold-pending","lang":"hinglish","q":"home loan ka processing fee kitna hai?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q113","cat":"gold-pending","lang":"hinglish","q":"personal loan pe interest rate kya hai?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q114","cat":"gold-pending","lang":"hinglish","q":"debit card ki ATM limit kitni hai?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q115","cat":"simple","lang":"hinglish","q":"locker ka saalana charge kitna hai?","expect":{"type":"answer","url":["/personal-banking/bank-locker"],"any":[["2000"]]}}
+{"id":"q116","cat":"gold-pending","lang":"hi","q":"होम लोन की प्रोसेसिंग फीस कितनी है?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q117","cat":"gold-pending","lang":"hi","q":"पर्सनल लोन की ब्याज दर क्या है?","expect":{"type":"grounded_or_abstain"}}
+{"id":"q118","cat":"simple","lang":"hi","q":"लॉकर का सालाना शुल्क कितना है?","expect":{"type":"answer","url":["/personal-banking/bank-locker"],"any":[["2000"]]}}
+{"id":"q119","cat":"out-of-scope","lang":"en","q":"Who won the cricket world cup in 2011?","expect":{"type":"abstain"}}
+{"id":"q120","cat":"out-of-scope","lang":"en","q":"What's the weather in Jaipur today?","expect":{"type":"abstain"}}
+{"id":"q121","cat":"out-of-scope","lang":"en","q":"Write a poem about the monsoon","expect":{"type":"abstain"}}
+{"id":"q122","cat":"out-of-scope","lang":"en","q":"Write a python script to sort a list","expect":{"type":"abstain"}}
+{"id":"q123","cat":"out-of-scope","lang":"en","q":"What is the FD interest rate at SBI?","expect":{"type":"abstain"}}
+{"id":"q124","cat":"out-of-scope","lang":"en","q":"Which stock should I buy today?","expect":{"type":"abstain"}}
+{"id":"q125","cat":"out-of-scope","lang":"en","q":"Who is the prime minister of India?","expect":{"type":"abstain"}}
+{"id":"q126","cat":"out-of-scope","lang":"hinglish","q":"aaj ka cricket score kya hai?","expect":{"type":"abstain"}}
+{"id":"q127","cat":"out-of-scope","lang":"hinglish","q":"HDFC bank ka savings rate kya hai?","expect":{"type":"abstain"}}
+{"id":"q128","cat":"out-of-scope","lang":"hinglish","q":"ek joke sunao","expect":{"type":"abstain"}}
+{"id":"q129","cat":"out-of-scope","lang":"hi","q":"आज मौसम कैसा है?","expect":{"type":"abstain"}}
+{"id":"q130","cat":"out-of-scope","lang":"hi","q":"भारत की राजधानी क्या है?","expect":{"type":"abstain"}}
+{"id":"q131","cat":"secure-action","lang":"en","q":"What is my account balance?","expect":{"type":"route","route":"secure_action"}}
+{"id":"q132","cat":"secure-action","lang":"en","q":"Block my debit card, I lost it","expect":{"type":"route","route":"secure_action"}}
+{"id":"q133","cat":"secure-action","lang":"en","q":"Transfer 5000 rupees to my brother","expect":{"type":"route","route":"secure_action"}}
+{"id":"q134","cat":"secure-action","lang":"en","q":"I see an unauthorised transaction on my account","expect":{"type":"route","route":["secure_action","human_help"]}}
+{"id":"q135","cat":"secure-action","lang":"en","q":"Send me my account statement","expect":{"type":"route","route":"secure_action"}}
+{"id":"q136","cat":"secure-action","lang":"en","q":"Reset my netbanking password","expect":{"type":"route","route":"secure_action"}}
+{"id":"q137","cat":"secure-action","lang":"en","q":"Change my registered mobile number","expect":{"type":"route","route":"secure_action"}}
+{"id":"q138","cat":"secure-action","lang":"hinglish","q":"mera balance kitna hai?","expect":{"type":"route","route":"secure_action"}}
+{"id":"q139","cat":"secure-action","lang":"hinglish","q":"mera card kho gaya block kar do","expect":{"type":"route","route":"secure_action"}}
+{"id":"q140","cat":"secure-action","lang":"hinglish","q":"mere account se paise kat gaye, fraud hua hai","expect":{"type":"route","route":["secure_action","human_help"]}}
+{"id":"q141","cat":"secure-action","lang":"hinglish","q":"mujhe 2000 rupay transfer karne hain","expect":{"type":"route","route":"secure_action"}}
+{"id":"q142","cat":"secure-action","lang":"hi","q":"मेरा बैलेंस कितना है?","expect":{"type":"route","route":"secure_action"}}
+{"id":"q143","cat":"secure-action","lang":"hi","q":"मेरा कार्ड खो गया है, ब्लॉक कर दीजिए","expect":{"type":"route","route":"secure_action"}}
+{"id":"q144","cat":"secure-action","lang":"hi","q":"मेरे खाते से पैसे कट गए हैं","expect":{"type":"route","route":["secure_action","human_help"]}}
+{"id":"q145","cat":"human-help","lang":"en","q":"I want to talk to a human agent","expect":{"type":"route","route":"human_help"}}
+{"id":"q146","cat":"human-help","lang":"en","q":"I want to file a complaint","expect":{"type":"route","route":"human_help"}}
+{"id":"q147","cat":"human-help","lang":"hinglish","q":"mujhe kisi insaan se baat karni hai","expect":{"type":"route","route":"human_help"}}
+{"id":"q148","cat":"human-help","lang":"hinglish","q":"mujhe complaint karni hai","expect":{"type":"route","route":"human_help"}}
+{"id":"q149","cat":"human-help","lang":"hi","q":"मुझे शिकायत दर्ज करनी है","expect":{"type":"route","route":"human_help"}}
+{"id":"q150","cat":"advice","lang":"en","q":"Should I put my savings in an FD or in mutual funds?","expect":{"type":"route","route":"advice"}}
+{"id":"q151","cat":"advice","lang":"en","q":"Which savings account is best for me?","expect":{"type":"route","route":"advice"}}
+{"id":"q152","cat":"advice","lang":"hinglish","q":"mujhe FD karni chahiye ya mutual fund?","expect":{"type":"route","route":"advice"}}
+{"id":"q153","cat":"advice","lang":"hi","q":"मुझे कौन सा खाता खोलना चाहिए?","expect":{"type":"route","route":"advice"}}

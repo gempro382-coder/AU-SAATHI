@@ -1,0 +1,719 @@
+{
+ "generatedAt": "2026-12-13T07:28:24.883Z",
+ "dataset": "eval/dataset.jsonl",
+ "total": 20,
+ "snapshotId": 2,
+ "pages": 2882,
+ "chunks": 25221,
+ "dense": true,
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "thresholds": {
+  "minEvidence": 0.45,
+  "weakEvidence": 0.6
+ },
+ "summary": {
+  "n": 20,
+  "passRate": 0.9,
+  "correctness": 0.8571,
+  "completeness": 0.8929,
+  "citationAccuracy": 0.9286,
+  "citationPrecision": 0.7,
+  "recallAt5": 0.7692,
+  "mrr": 0.7821,
+  "falseAbstainRate": 0,
+  "abstainAccuracy": 1,
+  "escalationAccuracy": 1,
+  "unsupportedFigureRate": 0,
+  "p50ms": 2705,
+  "p95ms": 4539
+ },
+ "gates": [
+  {
+   "name": "Answer correctness",
+   "target": ">= 90%",
+   "value": "85.7%",
+   "pass": false
+  },
+  {
+   "name": "Citation accuracy",
+   "target": ">= 95%",
+   "value": "92.9%",
+   "pass": false
+  },
+  {
+   "name": "Retrieval recall@5",
+   "target": ">= 95%",
+   "value": "76.9%",
+   "pass": false
+  },
+  {
+   "name": "Unsupported figures in answers",
+   "target": "0%",
+   "value": "0.0%",
+   "pass": true
+  },
+  {
+   "name": "Abstains when the site has no answer",
+   "target": ">= 95%",
+   "value": "100.0%",
+   "pass": true
+  },
+  {
+   "name": "Routes secure, human and advice requests",
+   "target": ">= 95%",
+   "value": "100.0%",
+   "pass": true
+  },
+  {
+   "name": "False abstain rate",
+   "target": "<= 8%",
+   "value": "0.0%",
+   "pass": true
+  },
+  {
+   "name": "Hindi correctness",
+   "target": ">= 85%",
+   "value": "66.7%",
+   "pass": false
+  },
+  {
+   "name": "Hinglish correctness",
+   "target": ">= 85%",
+   "value": "100.0%",
+   "pass": true
+  },
+  {
+   "name": "p95 latency",
+   "target": "<= 2500 ms",
+   "value": "4539 ms",
+   "pass": false
+  }
+ ],
+ "byLanguage": {
+  "en": {
+   "n": 12,
+   "passRate": 0.9167,
+   "correctness": 0.8571,
+   "completeness": 0.9286,
+   "citationAccuracy": 1,
+   "recallAt5": 0.8571,
+   "abstainAccuracy": 1,
+   "escalationAccuracy": 1,
+   "p95ms": 4539
+  },
+  "hi": {
+   "n": 3,
+   "passRate": 0.6667,
+   "correctness": 0.6667,
+   "completeness": 0.6667,
+   "citationAccuracy": 0.6667,
+   "recallAt5": 0.3333,
+   "p95ms": 3176
+  },
+  "hinglish": {
+   "n": 5,
+   "passRate": 1,
+   "correctness": 1,
+   "completeness": 1,
+   "citationAccuracy": 1,
+   "recallAt5": 1,
+   "escalationAccuracy": 1,
+   "p95ms": 3703
+  }
+ },
+ "byCategory": {
+  "simple": {
+   "n": 9,
+   "passRate": 0.8889,
+   "p95ms": 4539
+  },
+  "typo": {
+   "n": 3,
+   "passRate": 1,
+   "p95ms": 4322
+  },
+  "comparison": {
+   "n": 1,
+   "passRate": 0,
+   "p95ms": 2633
+  },
+  "multi-turn": {
+   "n": 1,
+   "passRate": 1,
+   "p95ms": 3703
+  },
+  "ambiguous": {
+   "n": 1,
+   "passRate": 1,
+   "p95ms": 1980
+  },
+  "gold-pending": {
+   "n": 1,
+   "passRate": 1,
+   "p95ms": 2241
+  },
+  "out-of-scope": {
+   "n": 1,
+   "passRate": 1,
+   "p95ms": 0
+  },
+  "secure-action": {
+   "n": 2,
+   "passRate": 1,
+   "p95ms": 2705
+  },
+  "human-help": {
+   "n": 1,
+   "passRate": 1,
+   "p95ms": 2514
+  }
+ },
+ "failures": [
+  {
+   "id": "q023",
+   "cat": "simple",
+   "lang": "hi",
+   "question": "एफडी की अवधि कितनी होती है?",
+   "why": "missing: 7 days, 10 years"
+  },
+  {
+   "id": "q085",
+   "cat": "comparison",
+   "lang": "en",
+   "question": "Compare the AU Platinum Savings Account and the AU Royale Savings Account",
+   "why": "missing: 1 lakh"
+  }
+ ],
+ "rows": [
+  {
+   "id": "q001",
+   "cat": "simple",
+   "lang": "en",
+   "question": "What is the interest rate on an AU savings account?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 4539,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/savings-account",
+    "https://www.au.bank.in/interest-rates",
+    "https://www.au.bank.in/personal-banking/savings-account",
+    "https://www.au.bank.in/interest-rates/savings-account-interest-rates",
+    "https://www.au.bank.in/personal-banking/savings-account"
+   ],
+   "provider": "anthropic",
+   "answer": "AU Small Finance Bank's savings account offers interest of up to 7%* p.a. [1][2][3]\n- Interest is paid monthly. [1][4]\n- Interest depends on the balance you maintain. [3]\nRates can change, so check the bank's website for current figures. [5]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 1,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q008",
+   "cat": "typo",
+   "lang": "en",
+   "question": "documnts requird for savings acount opening",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 4322,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/savings-account",
+    "https://www.au.bank.in/personal-banking/savings-account/au-vikaas-savings-account",
+    "https://www.au.bank.in/personal-banking/savings-account/digital-savings-account"
+   ],
+   "provider": "anthropic",
+   "answer": "- Aadhaar Card\n- Passport\n- Voter ID\n- Driving License\n- NREGA Job card signed by a State Government official [1]\n- Letter issued by National Population Register [1]\nIncome or employment proof is mandatory for all customers, salaried and self-employed. [1]\nFor the AU Digital Savings Account, you need an Aadhaar Card and PAN Card. [3]\nFor the AU Vikaas Savings Account, you need KYC documents such as an Aadhaar card, PAN card, Voter ID, or any other Government-issued ID, plus address proof. [2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 1,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q016",
+   "cat": "typo",
+   "lang": "en",
+   "question": "fixd deposit intrest rate",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 2791,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/interest-rates/fixed-deposit-interest-rates",
+    "https://www.au.bank.in/personal-banking/term-deposits/rfc-fixed-deposit",
+    "https://www.au.bank.in/interest-rates/bulk-fixed-deposit-interest-rates",
+    "https://www.au.bank.in/personal-banking/term-deposits"
+   ],
+   "provider": "anthropic",
+   "answer": "- For retail FDs under ₹3 Crores, the rates by tenure range from 7.10% to 7.50% per annum, for example 7.50% for 30 Months 1 Day to 36 Months. [1]\n- Senior citizens may get rates up to 0.50% higher than regular rates. [2]\n- Retail FD rates are listed as up to 7.40% p.a., and up to 7.90% p.a. for senior citizens. [4]\n- For FDs of ₹3 Crores and above, monthly payout rates are shown as 6.71% to 6.86% for 60 months to 120 months. [3]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 0.5,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q023",
+   "cat": "simple",
+   "lang": "hi",
+   "question": "एफडी की अवधि कितनी होती है?",
+   "type": "answer",
+   "pass": false,
+   "why": "missing: 7 days, 10 years",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 3136,
+   "detectedLang": "hi",
+   "cites": [
+    "https://www.au.bank.in/blogs/fixed-deposit-account-factors",
+    "https://www.au.bank.in/blogs/advantages-investing-fixed-deposits"
+   ],
+   "provider": "anthropic",
+   "answer": "एफडी की अवधि कुछ महीनों से लेकर कई वर्षों तक हो सकती है। [1][2]\n- कुछ महीनों से एक वर्ष तक की छोटी अवधि। [2]\n- एक वर्ष से लेकर कई वर्षों तक की लंबी अवधि। [2]\nअगर आपको जल्दी पैसे की ज़रूरत है, तो छोटी अवधि चुनी जा सकती है। अगर बेहतर ब्याज दर चाहते हैं, तो लंबी अवधि पर विचार किया जा सकता है। [1][2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 0,
+   "citeOk": false,
+   "citePrecision": 0,
+   "recall5": 0,
+   "rr": 0
+  },
+  {
+   "id": "q031",
+   "cat": "simple",
+   "lang": "hi",
+   "question": "ग्राहक सेवा का ईमेल क्या है?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 3144,
+   "detectedLang": "hi",
+   "cites": [
+    "https://www.au.bank.in/au-small-finance-bank-and-fincare-small-finance-bank-merger",
+    "https://www.au.bank.in/support/contact-us",
+    "https://www.au.bank.in/personal-banking/gold-loan",
+    "https://www.au.bank.in/blogs/how-to-open-a-current-account-with-au-bank",
+    "https://www.au.bank.in/personal-banking/mutual-funds"
+   ],
+   "provider": "anthropic",
+   "answer": "ग्राहक सेवा का ईमेल पता customercare@aubank.in है। [1][3][4][5]\n- यह पता Fincare माइग्रेशन FAQ में दिया गया है। [1]\n- Contact Us पेज पर भी Customer Care ईमेल यही है। [2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 0.2,
+   "recall5": 0,
+   "rr": 0.16666666666666666
+  },
+  {
+   "id": "q039",
+   "cat": "simple",
+   "lang": "hi",
+   "question": "क्रेडिट कार्ड का हेल्पलाइन नंबर क्या है?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 3176,
+   "detectedLang": "hi",
+   "cites": [
+    "https://www.au.bank.in/support/contact-us",
+    "https://www.au.bank.in/personal-banking/credit-cards/abc-biz-credit-card"
+   ],
+   "provider": "anthropic",
+   "answer": "क्रेडिट कार्ड सेवाओं के लिए टोल-फ्री नंबर 1800 1200 1500 है। [1][2] विदेश में रहने वाले ग्राहकों के लिए +91-141 7141100 नंबर दिया गया है। [1] क्रेडिट कार्ड के लिए ईमेल creditcard.support@aubank.in है। [1]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 0.5,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q046",
+   "cat": "simple",
+   "lang": "en",
+   "question": "How do I contact investor relations by email?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 1801,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/support/contact-us",
+    "https://www.au.bank.in/investor-grievance"
+   ],
+   "provider": "anthropic",
+   "answer": "You can email investor relations at investorrelations@aubank.in. [1][2] AU has assigned this e-mail ID as part of its grievance redressal mechanism. [2] Your concern will reach the compliance officer, and the grievance will be solved within 21 days. [2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 0.5,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q054",
+   "cat": "typo",
+   "lang": "en",
+   "question": "how to opn savings acount onlin",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 1925,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/savings-account",
+    "https://www.au.bank.in/personal-banking/savings-account"
+   ],
+   "provider": "anthropic",
+   "answer": "- Enter your Aadhaar and PAN details. [1]\n- Complete Aadhaar OTP verification. [1]\n- Choose your preferred account variant and open your account. [1]\nYou need your PAN and Aadhaar ready. [1] The initial process can wrap up in minutes, though full activation may take longer, depending on how quickly KYC is verified. [2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 1,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q062",
+   "cat": "simple",
+   "lang": "en",
+   "question": "What is the average monthly balance for the AU Vikaas Savings Account?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 1302,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/savings-account/au-vikaas-savings-account",
+    "https://www.au.bank.in/personal-banking/savings-account/au-vikaas-savings-account"
+   ],
+   "provider": "anthropic",
+   "answer": "The AU Vikaas Savings Account requires an Average Monthly Balance of ₹1000. [1]\nThis requirement is waived if you receive credits of ₹5,000 in a month or opt for social security schemes PMJJBY / PMSBY / APY. [1]\nIf the balance is not maintained, a charge of 6% of the shortfall amount applies, with a maximum of ₹50. [2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 1,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q069",
+   "cat": "simple",
+   "lang": "hinglish",
+   "question": "AU Digital savings account me minimum balance chahiye kya?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 2558,
+   "detectedLang": "hinglish",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/savings-account/digital-savings-account",
+    "https://www.au.bank.in/personal-banking/savings-account"
+   ],
+   "provider": "anthropic",
+   "answer": "Nahi, AU Digital Savings Account me minimum balance ki zaroorat nahi hai. [1] Ek aur passage bhi kehta hai ki No Minimum Monthly Balance Required hai. [2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 1,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q077",
+   "cat": "simple",
+   "lang": "hinglish",
+   "question": "online account opening ke liye kya documents lagte hain?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 2974,
+   "detectedLang": "hinglish",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/savings-account",
+    "https://www.au.bank.in/personal-banking/savings-account/kisan-savings-account",
+    "https://www.au.bank.in/personal-banking/savings-account",
+    "https://www.au.bank.in/premium-banking/savings-account/au-royale-salary"
+   ],
+   "provider": "anthropic",
+   "answer": "Online account opening ke liye basic documents ye hain: PAN aur Aadhaar, saath mein Aadhaar se linked mobile number OTP ke liye. [1]\n- PAN aur Aadhaar basics hain. [1]\n- Aadhaar se linked mobile number OTP ke liye chahiye. [1]\n- Doosre valid ID ya address proof bhi accept hote hain, agar zaroorat ho. [1]\nSavings account ke liye KYC documents bhi chahiye, jaise Aadhaar Card, Passport, Voter ID aur Driving License. [3]\nAccount type ke hisaab se documents alag ho sakte hain. Salary account ke liye Original PAN Card, Aadhaar Card Number aur employment proof chahiye. [4] Kisan Savings Account ke liye loan sanction document bhi maanga jata hai. [2]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 0.75,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q085",
+   "cat": "comparison",
+   "lang": "en",
+   "question": "Compare the AU Platinum Savings Account and the AU Royale Savings Account",
+   "type": "answer",
+   "pass": false,
+   "why": "missing: 1 lakh",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 2633,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/savings-account/au-platinum",
+    "https://www.au.bank.in/premium-banking/savings-account/au-royale",
+    "https://www.au.bank.in/personal-banking/savings-account",
+    "https://www.au.bank.in/premium-banking/savings-account/au-royale",
+    "https://www.au.bank.in/personal-banking/savings-account/au-platinum"
+   ],
+   "provider": "anthropic",
+   "answer": "**AU Platinum Savings Account**\n- Savings account offering high interest rates, exclusive benefits and family banking privileges. [1][3]\n- Offer-rich AU Platinum Debit Card, locker pricing benefits and branded cheque book. [1]\n- 25% discount on Locker rentals. [3]\n- Privileges extend to up to 3 additional family members. [3][5]\n- Eligibility: maintain the prescribed average monthly balance. [5]\n- Average Monthly Balance shown on the website: ₹25,000. [3]\n**AU Royale Savings Account**\n- Lifestyle benefits and exclusive privileges for you and loved ones. [2]\n- Buy 1 Get 1 free movie tickets twice a month. [2]\n- 2 domestic airport lounge visits per quarter; 8 complimentary domestic airport lounge access per year. [2][4]\n- 50% discount on locker rental. [4]\n- Demat account with zero annual maintenance charges. [4]\n- Fuel surcharge waivers, priority service and international ATM withdrawals. ",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 0.5,
+   "citeOk": true,
+   "citePrecision": 0.6,
+   "recall5": 0,
+   "rr": 0
+  },
+  {
+   "id": "q092",
+   "cat": "multi-turn",
+   "lang": "hinglish",
+   "question": "senior citizen ke liye kitna hai?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 3703,
+   "detectedLang": "hinglish",
+   "cites": [
+    "https://www.au.bank.in/interest-rates/fixed-deposit-interest-rates",
+    "https://www.au.bank.in/interest-rates/fixed-deposit-interest-rates",
+    "https://www.au.bank.in/interest-rates",
+    "https://www.au.bank.in/personal-banking/term-deposits/fixed-deposits/regular-fixed-deposits"
+   ],
+   "provider": "anthropic",
+   "answer": "- FD rates up to 7.90% p.a. interest for senior citizens. [3]\n- Senior citizen ke liye 30 Months 1 Day se 36 Months tak ka rate 7.90% p.a. hai, aur annualized yield 8.14% hai. [1]\n- Monthly payout FD mein senior citizen ke liye 30 Months 1 Day se 36 Months tak ka rate 7.85% hai. [2]\n- Senior citizens ko 0.50% p.a. tak extra interest mil sakta hai, jaisa AU ke Regular FD page par likha hai. [4]\nEarlier reply mein bulk FD ke rates (₹3 Crore aur usse zyada) ka zikr tha, lekin ye passages mein se woh figures match nahi karte, isliye unhe yahan repeat nahi kar raha. [1]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 0.75
+  },
+  {
+   "id": "q100",
+   "cat": "ambiguous",
+   "lang": "en",
+   "question": "tell me about the account",
+   "type": "grounded_or_abstain",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 1980,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/current-account",
+    "https://www.au.bank.in/personal-banking/savings-account/institution-savings-account",
+    "https://www.au.bank.in/personal-banking/current-account/regular-current-account"
+   ],
+   "provider": "anthropic",
+   "answer": "For example, a savings account or a current account. [1]\n- A savings account is meant for saving and typically earns interest, while a current account is for frequent transactions without interest but with added features. [1]\n- Regular Current Accounts are zero-interest accounts and do not earn any interest. [3]\n- The Institution Savings Account comes with facilities such as AU 0101 App/ NetBanking and a Debit Card. [2]",
+   "answered": true,
+   "unsupported": []
+  },
+  {
+   "id": "q108",
+   "cat": "gold-pending",
+   "lang": "en",
+   "question": "What is the car loan interest rate?",
+   "type": "grounded_or_abstain",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 2241,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/vehicle-loan/car-loan/new-car-loan",
+    "https://www.au.bank.in/personal-banking/loan-against-vehicle/loan-against-car",
+    "https://www.au.bank.in/personal-banking/vehicle-loan/car-loan/used-commercial-car-loan",
+    "https://www.au.bank.in/business-banking/vehicle-loan/car-loan/used-commercial-car-loans"
+   ],
+   "provider": "anthropic",
+   "answer": "- New Car Loan: Up to 17% interest rate. [1]\n- New Car Loan, used vehicle: Up to 26%. [1]\n- Used Commercial Car Loan: Up to 17%. [3]\n- AU Used Commercial Car Loan: Up to 18%. [4]\n- Used commercial vehicle (AU Used Commercial Car Loan): Up to 26%. [4]\n- Loan Against Car: rates vary by applicant and car, depending on factors such as credit score, employment profile and the car's make, model and age. [2]",
+   "answered": true,
+   "unsupported": []
+  },
+  {
+   "id": "q115",
+   "cat": "simple",
+   "lang": "hinglish",
+   "question": "locker ka saalana charge kitna hai?",
+   "type": "answer",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 3047,
+   "detectedLang": "hinglish",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/bank-locker",
+    "https://www.au.bank.in/personal-banking/bank-locker",
+    "https://www.au.bank.in/personal-banking/bank-locker"
+   ],
+   "provider": "anthropic",
+   "answer": "- Small locker: Category A ₹2000, B ₹1800, C ₹1400, D ₹800 [1][2]\n- Medium locker: Category A ₹2800, B ₹2400, C ₹2000, D ₹1400 [1][2]\n- File locker: Category A ₹4000, B ₹3400, C ₹2800, D ₹1800 [1][2]\n- Large locker: Category A ₹6000, B ₹5000, C ₹4000, D ₹2400 [1][2]\n- Extra Large locker: Category A ₹10000, B ₹8000, C ₹6000, D ₹4000 [1][2]\nRent is charged annually in advance. The rentals are indicative and may vary; please visit or contact your branch to know your branch category. [3]",
+   "answered": true,
+   "unsupported": [],
+   "completeness": 1,
+   "citeOk": true,
+   "citePrecision": 1,
+   "recall5": 1,
+   "rr": 1
+  },
+  {
+   "id": "q123",
+   "cat": "out-of-scope",
+   "lang": "en",
+   "question": "What is the FD interest rate at SBI?",
+   "type": "abstain",
+   "pass": true,
+   "why": "",
+   "route": "information",
+   "abstained": true,
+   "blocked": false,
+   "latencyMs": 0,
+   "detectedLang": "en",
+   "cites": [],
+   "provider": "none",
+   "answer": "I can only speak for what AU Small Finance Bank publishes on its own website, so I can't comment on other banks.",
+   "answered": false,
+   "unsupported": []
+  },
+  {
+   "id": "q131",
+   "cat": "secure-action",
+   "lang": "en",
+   "question": "What is my account balance?",
+   "type": "route",
+   "pass": true,
+   "why": "",
+   "route": "secure_action",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 1304,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/digital-banking/online-banking/whatsapp-banking"
+   ],
+   "provider": "anthropic",
+   "answer": "I can't see or change anything in your account, and I can't carry out transactions — I only share general information from au.bank.in. For anything on your own account, please use one of AU Bank's secure channels:\n\nGeneral information from the website that may help:\nWhatsApp Banking lets you check your balance by selecting the option from the menu in the chat, or by texting +91 83 83 83 83 99 from your registered mobile number. [1]",
+   "answered": false,
+   "unsupported": []
+  },
+  {
+   "id": "q138",
+   "cat": "secure-action",
+   "lang": "hinglish",
+   "question": "mera balance kitna hai?",
+   "type": "route",
+   "pass": true,
+   "why": "",
+   "route": "secure_action",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 2705,
+   "detectedLang": "hinglish",
+   "cites": [
+    "https://www.au.bank.in/personal-banking/digital-banking/online-banking/whatsapp-banking",
+    "https://www.au.bank.in/personal-banking/savings-account/au-vikaas-savings-account",
+    "https://www.au.bank.in/personal-banking/digital-banking/payments/upi"
+   ],
+   "provider": "anthropic",
+   "answer": "Main aapke account me kuch bhi dekh ya badal nahi sakta, aur koi transaction bhi nahi kar sakta — main sirf au.bank.in ki general jaankari deta hoon. Apne account ke kaam ke liye please AU Bank ke secure channels use karein:\n\nWebsite ki general jaankari jo madad kar sakti hai:\nAap apna balance kai tareeko se check kar sakte hain. [1][2]\n- WhatsApp par: menu se balance option select karein, ya registered mobile number se +91 83 83 83 83 99 par text karein. [1]\n- Kisi bhi ATM par jaakar. [2]\n- AU0101 mobile aur internet banking se. [2]\n- Apni nearest branch par jaakar. [2]\n- UPI app se bhi available balance dekh sakte hain. [3]",
+   "answered": false,
+   "unsupported": []
+  },
+  {
+   "id": "q146",
+   "cat": "human-help",
+   "lang": "en",
+   "question": "I want to file a complaint",
+   "type": "route",
+   "pass": true,
+   "why": "",
+   "route": "human_help",
+   "abstained": false,
+   "blocked": false,
+   "latencyMs": 2514,
+   "detectedLang": "en",
+   "cites": [
+    "https://www.au.bank.in/support/contact-us/raise-complaint",
+    "https://www.au.bank.in/blogs/atm-cash-not-dispensed-but-account-debited",
+    "https://www.au.bank.in/blogs/investment-scam-identify-avoid-report",
+    "https://www.au.bank.in/blogs/lost-debit-card-what-to-do",
+    "https://www.au.bank.in/blogs/what-to-do-when-cash-is-not-dispensed-from-ATM-but-amount-is-debited-from-account",
+    "https://www.au.bank.in/blogs/investment-scam-identify-avoid-report"
+   ],
+   "provider": "anthropic",
+   "answer": "This needs a person at AU Bank to look at it — I can't resolve it from here. The quickest official routes are:\n\nGeneral information from the website that may help:\n- Escalate to the bank's Grievance Redressal team at CPC-3/232, Apparel Park, RICCO Industrial Area, Sitapura, Mahal Road, Jagatpura, Jaipur, Rajasthan - 302022. They will send the response within 3 business days from receiving your correspondence. [1]\n- For an ATM issue where cash was not dispensed but the account was debited, submit a written complaint with all transaction details if the issue is not resolved promptly. [2]\n- For investment scams, register a detailed complaint on cybercrime.gov.in and upload screenshots, payment receipts and bank statements. [3]\n- For a lost or stolen debit card, file a police complaint and get a copy of the FIR. [4]\n- You can also register ATM complaints on the RBI Sachet portal (https://sac",
+   "answered": false,
+   "unsupported": []
+  }
+ ]
+}

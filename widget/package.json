@@ -1,0 +1,12 @@
+{
+  "name": "@au-bank/saathi-widget",
+  "version": "1.0.0",
+  "description": "AU Saathi embeddable conversational search widget",
+  "main": "index.js",
+  "module": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "dist/saathi.js", "README.md"],
+  "type": "module",
+  "sideEffects": true,
+  "license": "UNLICENSED"
+}

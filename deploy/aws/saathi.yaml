@@ -1,0 +1,186 @@
+# AU Saathi on AWS: ECS Fargate behind an ALB.
+#
+# PROPOSAL ONLY. This template has not been deployed or validated. It shows the intended
+# shape (network placement, task role, secrets, health check, autoscaling) for review.
+# It runs the prototype's single-container form with an EFS volume for /data; the
+# Aurora + Redis split described in docs/OPERATIONS.md is the production step after that.
+AWSTemplateFormatVersion: '2010-09-09'
+Description: AU Saathi conversational search assistant (unvalidated proposal)
+
+Parameters:
+  Environment: { Type: String, AllowedValues: [dev, test, prod], Default: dev }
+  ImageUri: { Type: String, Description: ECR image URI for the saathi container }
+  VpcId: { Type: 'AWS::EC2::VPC::Id' }
+  PublicSubnets: { Type: 'List<AWS::EC2::Subnet::Id>' }
+  PrivateSubnets: { Type: 'List<AWS::EC2::Subnet::Id>' }
+  CertificateArn: { Type: String }
+  AllowedOrigins: { Type: String, Default: 'https://www.au.bank.in' }
+  BedrockModelId: { Type: String, Default: anthropic.claude-haiku-5-5 }
+  DesiredCount: { Type: Number, Default: 1 }
+  LogRetentionDays: { Type: Number, Default: 7, Description: 'CloudWatch retention. Hackathon guide asks for 3 to 7 days in the sandbox' }
+  AssignPublicIp: { Type: String, AllowedValues: [ENABLED, DISABLED], Default: DISABLED, Description: 'ENABLED + public subnets in the sandbox avoids a NAT Gateway' }
+
+Conditions:
+  IsProd: !Equals [!Ref Environment, prod]
+
+Resources:
+  AdminKey:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub 'saathi/${Environment}/admin-key'
+      GenerateSecretString: { PasswordLength: 48, ExcludePunctuation: true }
+
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/saathi/${Environment}', RetentionInDays: !Ref LogRetentionDays }
+
+  Cluster:
+    Type: AWS::ECS::Cluster
+    Properties: { ClusterSettings: [{ Name: containerInsights, Value: !If [IsProd, enabled, disabled] }] }
+
+  AlbSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ALB
+      VpcId: !Ref VpcId
+      SecurityGroupIngress: [{ IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }]
+  TaskSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Saathi tasks
+      VpcId: !Ref VpcId
+      SecurityGroupIngress: [{ IpProtocol: tcp, FromPort: 8787, ToPort: 8787, SourceSecurityGroupId: !Ref AlbSg }]
+  EfsSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Saathi data volume
+      VpcId: !Ref VpcId
+      SecurityGroupIngress: [{ IpProtocol: tcp, FromPort: 2049, ToPort: 2049, SourceSecurityGroupId: !Ref TaskSg }]
+
+  DataFs:
+    Type: AWS::EFS::FileSystem
+    Properties: { Encrypted: true, BackupPolicy: { Status: ENABLED } }
+  DataMountA:
+    Type: AWS::EFS::MountTarget
+    Properties: { FileSystemId: !Ref DataFs, SubnetId: !Select [0, !Ref PrivateSubnets], SecurityGroups: [!Ref EfsSg] }
+  DataMountB:
+    Type: AWS::EFS::MountTarget
+    Properties: { FileSystemId: !Ref DataFs, SubnetId: !Select [1, !Ref PrivateSubnets], SecurityGroups: [!Ref EfsSg] }
+
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: Allow, Principal: { Service: ecs-tasks.amazonaws.com }, Action: 'sts:AssumeRole' }] }
+      ManagedPolicyArns: ['arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy']
+      Policies:
+        - PolicyName: read-secrets
+          PolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: Allow, Action: 'secretsmanager:GetSecretValue', Resource: !Ref AdminKey }] }
+  TaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: Allow, Principal: { Service: ecs-tasks.amazonaws.com }, Action: 'sts:AssumeRole' }] }
+      Policies:
+        - PolicyName: invoke-model
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['bedrock:InvokeModel', 'bedrock:InvokeModelWithResponseStream']
+                Resource: '*'   # narrow to the model / inference-profile ARN once it is chosen
+
+  TaskDef:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub 'saathi-${Environment}'
+      Cpu: '1024'
+      Memory: '2048'
+      NetworkMode: awsvpc
+      RequiresCompatibilities: [FARGATE]
+      ExecutionRoleArn: !GetAtt ExecutionRole.Arn
+      TaskRoleArn: !GetAtt TaskRole.Arn
+      Volumes:
+        - Name: data
+          EFSVolumeConfiguration: { FilesystemId: !Ref DataFs, TransitEncryption: ENABLED }
+      ContainerDefinitions:
+        - Name: saathi
+          Image: !Ref ImageUri
+          PortMappings: [{ ContainerPort: 8787 }]
+          MountPoints: [{ SourceVolume: data, ContainerPath: /data }]
+          Environment:
+            - { Name: APP_ENV, Value: !Ref Environment }
+            - { Name: HOST, Value: 0.0.0.0 }
+            - { Name: ALLOWED_ORIGINS, Value: !Ref AllowedOrigins }
+            - { Name: AWS_REGION, Value: !Ref 'AWS::Region' }
+            - { Name: LLM_PROVIDER, Value: bedrock }
+            - { Name: BEDROCK_MODEL_ID, Value: !Ref BedrockModelId }
+            - { Name: CRAWL_AUTO, Value: 'true' }
+          Secrets:
+            - { Name: ADMIN_API_KEY, ValueFrom: !Ref AdminKey }
+          LogConfiguration:
+            LogDriver: awslogs
+            Options: { awslogs-group: !Ref LogGroup, awslogs-region: !Ref 'AWS::Region', awslogs-stream-prefix: api }
+          HealthCheck:
+            Command: ['CMD-SHELL', "node -e \"fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+            Interval: 30
+            Timeout: 5
+            Retries: 3
+
+  Alb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties: { Type: application, Scheme: internet-facing, Subnets: !Ref PublicSubnets, SecurityGroups: [!Ref AlbSg] }
+  TargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref VpcId
+      Port: 8787
+      Protocol: HTTP
+      TargetType: ip
+      HealthCheckPath: /v1/health
+      TargetGroupAttributes: [{ Key: deregistration_delay.timeout_seconds, Value: '30' }]
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Alb
+      Port: 443
+      Protocol: HTTPS
+      Certificates: [{ CertificateArn: !Ref CertificateArn }]
+      DefaultActions: [{ Type: forward, TargetGroupArn: !Ref TargetGroup }]
+
+  # NOTE: with the SQLite-on-EFS form only ONE task may run the scheduled crawl and write the
+  # database. Keep DesiredCount at 1 until the Aurora + Redis port is done, or set CRAWL_AUTO=false
+  # on all but one service. This is the main reason the production design moves storage out.
+  Service:
+    Type: AWS::ECS::Service
+    DependsOn: [Listener, DataMountA, DataMountB]
+    Properties:
+      Cluster: !Ref Cluster
+      TaskDefinition: !Ref TaskDef
+      DesiredCount: !Ref DesiredCount
+      LaunchType: FARGATE
+      PropagateTags: SERVICE
+      DeploymentConfiguration: { MinimumHealthyPercent: 100, MaximumPercent: 200, DeploymentCircuitBreaker: { Enable: true, Rollback: true } }
+      NetworkConfiguration:
+        AwsvpcConfiguration: { Subnets: !Ref PrivateSubnets, SecurityGroups: [!Ref TaskSg], AssignPublicIp: !Ref AssignPublicIp }
+      LoadBalancers: [{ ContainerName: saathi, ContainerPort: 8787, TargetGroupArn: !Ref TargetGroup }]
+
+  ScalableTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    Properties:
+      ServiceNamespace: ecs
+      ScalableDimension: ecs:service:DesiredCount
+      ResourceId: !Sub 'service/${Cluster}/${Service.Name}'
+      MinCapacity: !Ref DesiredCount
+      MaxCapacity: 10
+  ScaleOnCpu:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: cpu60
+      PolicyType: TargetTrackingScaling
+      ScalingTargetId: !Ref ScalableTarget
+      TargetTrackingScalingPolicyConfiguration:
+        TargetValue: 60
+        PredefinedMetricSpecification: { PredefinedMetricType: ECSServiceAverageCPUUtilization }
+
+Outputs:
+  Endpoint: { Value: !GetAtt Alb.DNSName }
+  AdminKeySecret: { Value: !Ref AdminKey }

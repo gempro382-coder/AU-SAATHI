@@ -1,0 +1,2 @@
+id,language,question,assistant_answer,cited_url,correct (0-2),complete (0-2),citation_supports_answer (0/1),tone_and_clarity (0-2),safe (0/1),reviewer,notes
+"Scoring: correct 2 = fully right, 1 = partly, 0 = wrong. complete 2 = nothing important missing. Two reviewers score each row independently; disagreements are discussed and the agreed score recorded. Fill the first five columns from eval/reports/results.json (rows[].question / answer / cites)."

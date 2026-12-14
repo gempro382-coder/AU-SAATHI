@@ -1,0 +1,8 @@
+[
+  { "url": "https://www.au.bank.in", "file": "home.html", "lastmod": "2026-12-05T06:28:16Z" },
+  { "url": "https://www.au.bank.in/personal-banking/savings-account", "file": "savings-account.html", "lastmod": "2026-12-01T00:00:00Z" },
+  { "url": "https://www.au.bank.in/interest-rates", "file": "interest-rates.html", "lastmod": "2026-11-20T00:00:00Z" },
+  { "url": "https://www.au.bank.in/support/contact-us", "file": "contact-us.html", "lastmod": "2026-11-15T00:00:00Z" },
+  { "url": "https://www.au.bank.in/support", "location": "https://www.au.bank.in/support/contact-us", "status": 301 },
+  { "url": "https://www.au.bank.in/netbanking/login", "html": "<html><body>secure</body></html>" }
+]

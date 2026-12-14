@@ -1,0 +1,16 @@
+services:
+  saathi:
+    build: .
+    ports: ["8787:8787"]
+    environment:
+      APP_ENV: prod
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-*}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?set ADMIN_API_KEY}
+      CRAWL_AUTO: ${CRAWL_AUTO:-true}
+      EMBEDDINGS: ${EMBEDDINGS:-local}
+      AWS_REGION: ${AWS_REGION:-ap-south-1}
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    volumes: ["saathi-data:/data"]
+    restart: unless-stopped
+volumes:
+  saathi-data:

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AU Saathi admin</title>
+<style>
+:root{--plum:#6A2C91;--deep:#2B0F45;--saffron:#F58220;--ink:#1F1430;--mute:#625A72;--bg:#F7F4FA;--line:#E2DAEC;--ok:#1B7A4B;--okbg:#E5F5EC;--bad:#B3261E;--badbg:#FCE9E7;--warn:#7A5200;--warnbg:#FFF3D6}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI Variable Text","Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+a{color:var(--plum)}
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
+aside{background:var(--deep);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside h1{font-size:17px;margin:0 8px 20px;display:flex;gap:9px;align-items:center}
+aside h1 i{width:30px;height:30px;border-radius:9px 9px 3px 9px;background:#fff;color:var(--plum);display:grid;place-items:center;font:800 12px/1 inherit;font-style:normal}
+aside nav{display:flex;flex-direction:column;gap:2px}
+aside nav button{background:none;border:0;color:#D9C9EC;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+aside nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav button[aria-current=page]{background:#fff;color:var(--deep);font-weight:600}
+aside nav .n{background:var(--saffron);color:#fff;border-radius:10px;font-size:12px;font-weight:700;padding:0 7px;min-width:20px;text-align:center}
+aside .foot{margin-top:auto;font-size:13px;color:#BCA6D6;padding:0 8px}
+aside .foot button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:0}
+main{padding:26px 32px 60px;min-width:0}
+h2{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:17px;margin:30px 0 10px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:#fff;padding:14px 16px;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+.stat span{display:block;color:var(--mute);font-size:13.5px}
+.stat b{display:block;font-size:23px;font-weight:650;line-height:1.25;margin-top:2px}
+.stat small{color:var(--mute);font-size:13px}
+.stat.bad b{color:var(--bad)}.stat.good b{color:var(--ok)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.btn{background:var(--plum);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;min-height:38px}
+.btn:hover{background:#49206d}.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#fff;color:var(--plum);border:1.5px solid var(--plum)}.btn.ghost:hover{background:#F3ECF9}
+.btn.danger{background:var(--bad)}
+.btn.sm{padding:4px 10px;min-height:30px;font-size:13.5px}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;min-height:38px}
+textarea{width:100%;font:13.5px/1.5 "Cascadia Code",Consolas,monospace;min-height:340px;resize:vertical}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;background:#FBF9FD;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.url{max-width:420px;overflow-wrap:anywhere}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:600;background:#EFE8F6;color:var(--plum);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.warn{background:var(--warnbg);color:var(--warn)}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.msg{padding:10px 14px;border-radius:8px;margin:0 0 14px;background:var(--warnbg);color:var(--warn)}
+.msg.bad{background:var(--badbg);color:var(--bad)}.msg.ok{background:var(--okbg);color:var(--ok)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:8px}
+.chart div{flex:1;background:var(--plum);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart div i{position:absolute;left:0;right:0;bottom:0;background:var(--saffron);border-radius:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 "Cascadia Code",Consolas,monospace;background:#FBF9FD;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0;max-height:420px;overflow:auto}
+.login{max-width:420px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.login input{width:100%;margin-bottom:12px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--deep);color:#fff;padding:11px 16px;border-radius:10px;max-width:420px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 16px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px}.fields input,.fields select{width:100%}
+.switch{display:flex;gap:10px;align-items:center;font-weight:600}.switch input{width:20px;height:20px}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:12px}aside nav{flex-direction:row;flex-wrap:wrap}aside .foot{margin-top:10px}main{padding:18px 14px 50px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtN = (n) => (n == null ? '-' : Number(n).toLocaleString('en-IN'));
+const fmtT = (t) => (t ? new Date(t).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '-');
+const ago = (t) => { if (!t) return 'never'; const m = (Date.now() - Date.parse(t)) / 60000; return m < 1 ? 'just now' : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${(m / 60).toFixed(1)} h ago` : `${Math.round(m / 1440)} d ago`; };
+const pct = (x) => (x == null ? '-' : `${(x * 100).toFixed(1)}%`);
+const path = (u) => { try { const x = new URL(u); return x.pathname + x.search || '/'; } catch { return u; } };
+const link = (u) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(path(u))}</a>` : '-');
+let KEY = sessionStorage.getItem('saathi-admin-key') || '';
+let tab = location.hash.slice(1) || 'overview';
+let timer = null;
+
+async function api(p, opts = {}) {
+  const r = await fetch('/v1/admin' + p, { ...opts, headers: { authorization: 'Bearer ' + KEY, ...(opts.body ? { 'content-type': 'application/json' } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  if (r.status === 401) { KEY = ''; sessionStorage.removeItem('saathi-admin-key'); login('That key was not accepted.'); throw new Error('unauthorized'); }
+  const ct = r.headers.get('content-type') || '';
+  const data = ct.includes('json') ? await r.json() : await r.text();
+  if (!r.ok) throw new Error(data.message || data.error || `HTTP ${r.status}`);
+  return data;
+}
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 4200); }
+const act = (fn, done) => async (e) => { const b = e?.currentTarget; if (b) b.disabled = true; try { await fn(); if (done) toast(done); await render(); } catch (err) { if (err.message !== 'unauthorized') toast('Could not do that: ' + err.message); } finally { if (b) b.disabled = false; } };
+
+function login(err) {
+  clearInterval(timer);
+  $('#root').innerHTML = `<form class="login"><h2>AU Saathi admin</h2><p class="sub">Enter the admin key. On a local install it is in <code>data/admin.key</code>.</p>${err ? `<p class="msg bad">${esc(err)}</p>` : ''}<label for="k">Admin key</label><input id="k" type="password" autocomplete="current-password" required><button class="btn">Sign in</button></form>`;
+  $('form').onsubmit = (e) => { e.preventDefault(); KEY = $('#k').value.trim(); sessionStorage.setItem('saathi-admin-key', KEY); shell(); };
+  $('#k').focus();
+}
+
+const TABS = [['overview', 'Overview'], ['content', 'Content refresh'], ['urls', 'Pages'], ['conflicts', 'Conflicts'], ['versions', 'Versions and rollback'], ['settings', 'Assistant settings'], ['usage', 'Usage and cost'], ['quality', 'Quality benchmark'], ['playground', 'Test a question'], ['audit', 'Audit log']];
+function shell() {
+  $('#root').innerHTML = `<div class="app"><aside><h1><i>AU</i> Saathi admin</h1><nav aria-label="Sections">${TABS.map(([id, t]) => `<button data-tab="${id}">${t}<span class="n" hidden></span></button>`).join('')}</nav><p class="foot"><a href="/" style="color:#fff">Demo page</a> &nbsp; <a href="/docs/" style="color:#fff">API</a><br><button id="out">Sign out</button></p></aside><main id="view" tabindex="-1"></main></div>`;
+  document.querySelectorAll('aside nav button').forEach((b) => b.onclick = () => { tab = b.dataset.tab; location.hash = tab; render(); $('#view').focus(); });
+  $('#out').onclick = () => { KEY = ''; sessionStorage.removeItem('saathi-admin-key'); login(); };
+  render();
+  clearInterval(timer);
+  timer = setInterval(() => { if (['overview', 'content'].includes(tab) && !document.activeElement.matches('input,textarea,select')) render(true); }, 4000);
+}
+
+const VIEWS = {};
+async function render(quiet) {
+  document.querySelectorAll('aside nav button').forEach((b) => b.toggleAttribute('aria-current', false) || (b.dataset.tab === tab && b.setAttribute('aria-current', 'page')));
+  const v = $('#view'); if (!v) return;
+  if (!quiet) v.innerHTML = '<p class="empty">Loading…</p>';
+  try { await (VIEWS[tab] || VIEWS.overview)(v); } catch (e) { if (e.message !== 'unauthorized' && !quiet) v.innerHTML = `<p class="msg bad">Could not load this section: ${esc(e.message)}</p>`; }
+}
+function badge(n) { const b = $('aside nav button[data-tab=conflicts] .n'); if (b) { b.hidden = !n; b.textContent = n; } }
+
+const statusTag = (s) => `<span class="tag ${{ success: 'ok', indexed: 'ok', unchanged: 'ok', running: 'warn', failed: 'bad', error: 'bad', aborted: 'bad', cancelled: 'warn', rejected: 'bad' }[s] || ''}">${esc(s)}</span>`;
+const statsLine = (s) => (s ? ['discovered', 'fetched', 'indexed', 'changed', 'unchanged', 'notModified', 'redirected', 'duplicate', 'nearDuplicate', 'excluded', 'thin', 'failed', 'removed'].filter((k) => s[k]).map((k) => `${k.replace(/([A-Z])/g, ' $1').toLowerCase()} ${fmtN(s[k])}`).join(', ') : '');
+
+function refreshControls(s) {
+  const running = s.crawl.running;
+  return `<div class="panel"><div class="bar"><button class="btn" id="go" ${running ? 'disabled' : ''}>${running ? 'Refresh in progress…' : 'Refresh content now'}</button>
+    ${running ? '<button class="btn ghost" id="stop">Stop refresh</button>' : `<label style="margin:0;font-weight:400" class="switch"><input type="checkbox" id="force"> Re-fetch every page (ignore “not modified”)</label><span style="margin-left:auto"><label for="lim" style="display:inline;font-weight:400">Page limit </label><input id="lim" type="number" min="1" placeholder="all" style="width:90px"></span>`}</div>
+    <p class="sub" style="margin:0">Crawls the sitemap of ${esc(s.crawl.site)}, builds a new index version and switches to it only if it passes the size check. Visitors keep getting answers from the current version meanwhile.</p>
+    ${running && s.crawl.stats ? `<p style="margin:12px 0 0"><span class="tag warn">Run ${esc(s.crawl.runId ?? '')}</span> ${esc(statsLine(s.crawl.stats))}</p>` : ''}</div>`;
+}
+function wireRefresh() {
+  const go = $('#go'); if (go) go.onclick = act(async () => { const lim = Number($('#lim')?.value); await api('/refresh', { method: 'POST', body: { force: $('#force')?.checked || undefined, limit: lim > 0 ? lim : undefined } }); }, 'Refresh started');
+  const st = $('#stop'); if (st) st.onclick = act(() => api('/refresh/cancel', { method: 'POST' }), 'Stopping the refresh');
+}
+
+VIEWS.overview = async (v) => {
+  const s = await api('/status'); badge(s.health.conflictsOpen);
+  const hrs = s.crawl.hoursSinceSuccess; const late = hrs == null || hrs > s.crawl.intervalHours * 1.5;
+  v.innerHTML = `<h2>Overview</h2><p class="sub">Version ${esc(s.version)}, ${esc(s.env)} environment.</p>
+  ${!s.runtime.enabled ? '<p class="msg bad">The assistant is switched off. Visitors see a link to AU Bank support instead. Turn it back on in Assistant settings.</p>' : ''}
+  ${s.index.chunks === 0 ? '<p class="msg">The index is empty. Start a content refresh below.</p>' : ''}
+  ${s.llm.provider === 'extractive' ? (s.llm.switchedOff ? '<p class="msg">The model is switched off for this run (zero-spend mode), so answers are exact quotes from the website. Your credentials are in place. Start the service with <code>npm start</code> to use the model.</p>' : '<p class="msg">No language model is connected, so answers are exact quotes from the website. Add AWS Bedrock or Anthropic credentials to get rewritten, translated answers.</p>') : ''}
+  <div class="grid">
+    <div class="stat ${late ? 'bad' : 'good'}"><span>Last successful refresh</span><b>${esc(ago(s.crawl.lastSuccess?.at))}</b><small>${esc(fmtT(s.crawl.lastSuccess?.at))}</small></div>
+    <div class="stat"><span>Next scheduled refresh</span><b>${s.crawl.autoSchedule ? esc(fmtT(s.crawl.nextScheduled)) : 'Off'}</b><small>${s.crawl.autoSchedule ? `every ${s.crawl.intervalHours} h` : 'set CRAWL_AUTO=true to schedule'}</small></div>
+    <div class="stat"><span>Pages in the index</span><b>${fmtN(s.index.pages)}</b><small>${fmtN(s.index.chunks)} passages, version ${esc(s.index.snapshotId ?? '-')}</small></div>
+    <div class="stat ${s.health.failing ? 'bad' : ''}"><span>Pages failing to fetch</span><b>${fmtN(s.health.failing)}</b><small>last copy still served</small></div>
+    <div class="stat ${s.health.stale ? 'bad' : ''}"><span>Not re-checked in ${Math.round(48)} h</span><b>${fmtN(s.health.stale)}</b><small>answers from these carry a notice</small></div>
+    <div class="stat"><span>Not updated in 2 years</span><b>${fmtN(s.health.outdated)}</b><small>by sitemap date</small></div>
+    <div class="stat ${s.health.conflictsOpen ? 'bad' : ''}"><span>Open conflicts</span><b>${fmtN(s.health.conflictsOpen)}</b><small>pages that disagree</small></div>
+    <div class="stat"><span>Answer model</span><b style="font-size:18px">${esc(s.llm.provider)}</b><small>${s.llm.circuitOpen ? 'circuit open, quoting only' : esc(s.llm.model)}${s.llm.provider !== 'extractive' && s.llm.budget ? `, ${s.llm.budget.used} of ${s.llm.budget.limit} paid calls used today` : ''}</small></div>
+    <div class="stat"><span>Meaning search</span><b style="font-size:18px">${s.index.dense ? 'On' : 'Keyword only'}</b><small>${s.index.dense ? pct(s.index.vectorCoverage) + ' of passages' : s.embedding.job ? `embedding ${s.embedding.job.done}/${s.embedding.job.total}` : 'EMBEDDINGS=local to enable'}</small></div>
+    <div class="stat"><span>Since restart</span><b>${fmtN(s.live.turns)}</b><small>questions, p95 ${fmtN(s.live.p95)} ms, ${fmtN(s.live.inFlight)} in flight</small></div>
+  </div>
+  <h3>Content refresh</h3>${refreshControls(s)}
+  <h3>Pages by status</h3><div class="grid">${Object.entries(s.urls).map(([k, n]) => `<div class="stat"><span>${esc(k)}</span><b>${fmtN(n)}</b></div>`).join('') || '<div class="stat"><span>No pages yet</span><b>0</b></div>'}</div>`;
+  wireRefresh();
+};
+
+let openRun = null;
+VIEWS.content = async (v) => {
+  const [s, runs] = await Promise.all([api('/status'), api('/crawl/runs')]);
+  if (openRun == null && runs[0]) openRun = runs[0].id;
+  const ev = openRun ? await api(`/crawl/runs/${openRun}/events?level=${sessionStorage.getItem('evl') || 'problems'}`) : [];
+  v.innerHTML = `<h2>Content refresh</h2><p class="sub">Every run, what it found and what went wrong. Last success: ${esc(fmtT(s.crawl.lastSuccess?.at))}.</p>${refreshControls(s)}
+  <h3>Runs</h3><div class="tw"><table><thead><tr><th>Run</th><th>Started</th><th>Took</th><th>Started by</th><th>Result</th><th>What happened</th><th></th></tr></thead><tbody>
+  ${runs.map((r) => `<tr><td>${r.id}</td><td>${esc(fmtT(r.started_at))}</td><td class="num">${r.finished_at ? Math.round((Date.parse(r.finished_at) - Date.parse(r.started_at)) / 1000) + ' s' : '-'}</td><td>${esc(r.trigger)}${r.actor && r.actor !== r.trigger ? ' (' + esc(r.actor) + ')' : ''}</td><td>${statusTag(r.status)}</td><td>${esc(r.error || statsLine(r.stats))}</td><td><button class="btn ghost sm" data-run="${r.id}">${openRun === r.id ? 'Showing' : 'Show log'}</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">No refresh has run yet.</td></tr>'}</tbody></table></div>
+  ${openRun ? `<h3>Log for run ${openRun}</h3><div class="bar"><select id="evl" aria-label="Log level"><option value="problems">Failures and warnings</option><option value="all">Everything</option></select></div>
+  <div class="tw"><table><thead><tr><th>Time</th><th>Level</th><th>Page</th><th>Message</th></tr></thead><tbody>${ev.map((e) => `<tr><td style="white-space:nowrap">${esc(new Date(e.at).toLocaleTimeString('en-IN'))}</td><td><span class="tag ${e.level === 'error' ? 'bad' : e.level === 'warn' ? 'warn' : ''}">${esc(e.level)}</span></td><td class="url">${e.url ? link(e.url) : ''}</td><td>${esc(e.message)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">Nothing to report for this run.</td></tr>'}</tbody></table></div>` : ''}`;
+  wireRefresh();
+  v.querySelectorAll('[data-run]').forEach((b) => b.onclick = () => { openRun = Number(b.dataset.run); render(); });
+  const sel = $('#evl'); if (sel) { sel.value = sessionStorage.getItem('evl') || 'problems'; sel.onchange = () => { sessionStorage.setItem('evl', sel.value); render(); }; }
+};
+
+let urlF = { status: '', q: '' };
+VIEWS.urls = async (v) => {
+  const rows = await api(`/urls?status=${encodeURIComponent(urlF.status)}&q=${encodeURIComponent(urlF.q)}&limit=300`);
+  v.innerHTML = `<h2>Pages</h2><p class="sub">Every address the crawler knows, and why it is or isn’t in the index.</p>
+  <form class="bar" id="uf"><select id="us" aria-label="Status">${[['', 'All statuses'], ['indexed', 'Indexed'], ['unchanged', 'Unchanged'], ['failed', 'Failed'], ['stale', 'Not re-checked recently'], ['outdated', 'Not updated in 2 years'], ['redirected', 'Redirected'], ['duplicate', 'Duplicate'], ['excluded', 'Excluded by policy'], ['thin', 'Too little content'], ['removed', 'Removed from sitemap'], ['quarantined', 'Quarantined']].map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select>
+  <input type="search" id="uq" placeholder="Filter by address" aria-label="Filter by address" value="${esc(urlF.q)}"><button class="btn ghost">Filter</button><span style="color:var(--mute)">${rows.length} shown${rows.length === 300 ? ' (first 300)' : ''}</span></form>
+  <div class="tw"><table><thead><tr><th>Page</th><th>Status</th><th>HTTP</th><th>Detail</th><th>Sitemap date</th><th>Last success</th><th class="num">Fails</th></tr></thead><tbody>
+  ${rows.map((r) => `<tr><td class="url">${link(r.url)}</td><td>${statusTag(r.status)}</td><td>${esc(r.http_status ?? '')}</td><td class="url">${esc(r.reason || '')}${r.final_url ? ' to ' + link(r.final_url) : ''}${r.duplicate_of ? ' same as ' + link(r.duplicate_of) : ''}</td><td>${esc((r.lastmod || '').slice(0, 10))}</td><td>${esc(ago(r.last_success))}</td><td class="num">${r.fail_count || ''}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No pages match.</td></tr>'}</tbody></table></div>`;
+  $('#us').value = urlF.status;
+  $('#uf').onsubmit = (e) => { e.preventDefault(); urlF = { status: $('#us').value, q: $('#uq').value }; render(); };
+  $('#us').onchange = () => $('#uf').requestSubmit();
+};
+
+let confS = 'open';
+VIEWS.conflicts = async (v) => {
+  const rows = await api('/conflicts?status=' + confS); if (confS === 'open') badge(rows.length);
+  v.innerHTML = `<h2>Conflicts</h2><p class="sub">Pages that state different values for the same thing, or repeat each other. While a conflict is open, answers that use either page warn the visitor. Fix the website, then mark it resolved; “Ignore” is for differences that are intended.</p>
+  <div class="bar"><select id="cs" aria-label="Show"><option value="open">Open</option><option value="resolved">Resolved</option><option value="ignored">Ignored</option></select></div>
+  <div class="tw"><table><thead><tr><th>Type</th><th>About</th><th>Page A</th><th>Page B</th><th>Difference</th><th>Last seen</th><th></th></tr></thead><tbody>
+  ${rows.map((c) => `<tr><td><span class="tag ${c.kind === 'value_mismatch' ? 'bad' : 'warn'}">${esc(c.kind.replace('_', ' '))}</span></td><td>${esc(c.subject)}</td><td class="url">${link(c.url_a)}${c.detail.a ? `<br><small>${esc(String(c.detail.a.text ?? c.detail.a).slice(0, 180))}</small>` : ''}</td><td class="url">${link(c.url_b)}${c.detail.b ? `<br><small>${esc(String(c.detail.b.text ?? c.detail.b).slice(0, 180))}</small>` : ''}</td><td>${esc(c.detail.summary || (c.detail.similarity ? `${Math.round(c.detail.similarity * 100)}% the same` : ''))}</td><td>${esc(ago(c.last_seen))}</td>
+  <td style="white-space:nowrap">${confS === 'open' ? `<button class="btn sm" data-c="${c.id}" data-s="resolved">Resolved</button> <button class="btn ghost sm" data-c="${c.id}" data-s="ignored">Ignore</button>` : `<button class="btn ghost sm" data-c="${c.id}" data-s="open">Reopen</button>`}</td></tr>`).join('') || `<tr><td colspan="7" class="empty">No ${esc(confS)} conflicts.</td></tr>`}</tbody></table></div>`;
+  $('#cs').value = confS; $('#cs').onchange = () => { confS = $('#cs').value; render(); };
+  v.querySelectorAll('[data-c]').forEach((b) => b.onclick = act(() => api('/conflicts/' + b.dataset.c, { method: 'POST', body: { status: b.dataset.s } }), 'Conflict updated'));
+};
+
+VIEWS.versions = async (v) => {
+  const [sn, cfg] = await Promise.all([api('/snapshots'), api('/config')]);
+  v.innerHTML = `<h2>Versions and rollback</h2><p class="sub">Content and settings are versioned separately. Switching takes effect immediately and without downtime, and is recorded in the audit log.</p>
+  <h3>Content index</h3><div class="tw"><table><thead><tr><th>Version</th><th>Built</th><th class="num">Pages</th><th class="num">Passages</th><th>Fingerprint</th><th>Note</th><th></th></tr></thead><tbody>
+  ${sn.snapshots.map((s) => `<tr><td>${s.id}</td><td>${esc(fmtT(s.created_at))}</td><td class="num">${fmtN(s.pages)}</td><td class="num">${fmtN(s.chunks)}</td><td><code>${esc(s.corpus_hash || '')}</code></td><td>${esc(s.note || '')}</td><td>${s.id === sn.active ? '<span class="tag ok">Live</span>' : `<button class="btn ghost sm" data-snap="${s.id}">Roll back to this</button>`}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No index versions yet.</td></tr>'}</tbody></table></div>
+  <h3>Assistant settings</h3><div class="tw"><table><thead><tr><th>Version</th><th>Saved</th><th>By</th><th>Note</th><th></th></tr></thead><tbody>
+  ${cfg.versions.map((c) => `<tr><td>${c.id}</td><td>${esc(fmtT(c.created_at))}</td><td>${esc(c.actor || '')}</td><td>${esc(c.note || '')}</td><td>${c.id === cfg.active.version ? '<span class="tag ok">Live</span>' : `<button class="btn ghost sm" data-cfg="${c.id}">Roll back to this</button>`}</td></tr>`).join('')}
+  <tr><td>0</td><td>-</td><td>built in</td><td>Factory defaults</td><td>${cfg.active.version === 0 ? '<span class="tag ok">Live</span>' : '<button class="btn ghost sm" data-cfg="0">Roll back to this</button>'}</td></tr></tbody></table></div>`;
+  v.querySelectorAll('[data-snap]').forEach((b) => b.onclick = act(async () => { if (confirm(`Serve answers from index version ${b.dataset.snap}?`)) await api(`/snapshots/${b.dataset.snap}/activate`, { method: 'POST' }); }, 'Index version switched'));
+  v.querySelectorAll('[data-cfg]').forEach((b) => b.onclick = act(() => api(`/config/versions/${b.dataset.cfg}/activate`, { method: 'POST' }), 'Settings version switched'));
+};
+
+VIEWS.settings = async (v) => {
+  const cfg = await api('/config'); const a = cfg.active; const { version, ...body } = a;
+  v.innerHTML = `<h2>Assistant settings</h2><p class="sub">Saving creates version ${cfg.versions.length ? Math.max(...cfg.versions.map((x) => x.id)) + 1 : 1} and makes it live. Earlier versions stay available under Versions and rollback. Live now: version ${version}.</p>
+  <div class="panel"><div class="bar"><label class="switch" style="margin:0"><input type="checkbox" id="en" ${a.enabled ? 'checked' : ''}> Assistant is on</label><span style="color:var(--mute)">When off, every embed shows a link to AU Bank support. Use this as the kill switch.</span></div>
+  <div class="fields"><div><label for="bn">Name shown to visitors</label><input type="text" id="bn" value="${esc(a.widget.brandName)}"></div><div><label for="pc">Brand colour</label><input type="text" id="pc" value="${esc(a.widget.primaryColor)}" pattern="#[0-9a-fA-F]{6}"></div><div><label for="ac">Accent colour</label><input type="text" id="ac" value="${esc(a.widget.accentColor)}"></div>
+  <div><label for="po">Button position</label><select id="po"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option></select></div><div><label for="me">Abstain below evidence score</label><input type="number" id="me" step="0.01" min="0" max="1" value="${esc(a.answer.minEvidence)}"></div><div><label for="we">Warn below evidence score</label><input type="number" id="we" step="0.01" min="0" max="1" value="${esc(a.answer.weakEvidence)}"></div></div>
+  <div class="bar"><label class="switch" style="margin:0;font-weight:400"><input type="checkbox" id="vi" ${a.widget.voiceInput ? 'checked' : ''}> Voice input</label><label class="switch" style="margin:0;font-weight:400"><input type="checkbox" id="vo" ${a.widget.voiceOutput ? 'checked' : ''}> Read answers aloud</label></div>
+  <label for="note">What changed (for the version history)</label><input type="text" id="note" style="width:100%;margin-bottom:14px" maxlength="200" placeholder="e.g. Diwali suggested questions">
+  <details><summary style="cursor:pointer;font-weight:600;margin-bottom:10px">Everything else: suggested questions, guided topics, official channels (JSON)</summary><textarea id="raw" spellcheck="false" aria-label="Full settings as JSON">${esc(JSON.stringify(body, null, 2))}</textarea></details>
+  <div class="bar" style="margin:14px 0 0"><button class="btn" id="save">Save as new version</button><button class="btn ghost" id="defaults">Load factory defaults into the form</button></div></div>`;
+  $('#po').value = a.widget.position;
+  const collect = () => { const j = JSON.parse($('#raw').value); j.enabled = $('#en').checked; j.widget.brandName = $('#bn').value; j.widget.primaryColor = $('#pc').value; j.widget.accentColor = $('#ac').value; j.widget.position = $('#po').value; j.widget.voiceInput = $('#vi').checked; j.widget.voiceOutput = $('#vo').checked; j.answer.minEvidence = Number($('#me').value); j.answer.weakEvidence = Number($('#we').value); return j; };
+  $('#save').onclick = act(async () => { let j; try { j = collect(); } catch { throw new Error('the JSON block is not valid JSON'); } await api('/config', { method: 'PUT', body: { config: j, note: $('#note').value || undefined } }); }, 'Saved and live');
+  $('#defaults').onclick = () => { const { version: _v, ...d } = cfg.defaults; $('#raw').value = JSON.stringify(d, null, 2); $('details').open = true; toast('Defaults loaded into the JSON block. Save to apply.'); };
+};
+
+VIEWS.usage = async (v) => {
+  const hours = Number(sessionStorage.getItem('uh') || 24);
+  const [d, rows] = await Promise.all([api('/dashboard?hours=' + hours), api('/interactions?limit=60' + (sessionStorage.getItem('uf') === 'abst' ? '&abstained=1' : sessionStorage.getItem('uf') === 'neg' ? '&negative=1' : ''))]);
+  const max = Math.max(1, ...d.hourly.map((h) => h.n));
+  v.innerHTML = `<h2>Usage and cost</h2><p class="sub">Measured from this server’s own log. Questions are stored with personal data masked and deleted after the retention period.</p>
+  <div class="bar"><select id="uh" aria-label="Period"><option value="24">Last 24 hours</option><option value="168">Last 7 days</option><option value="720">Last 30 days</option></select></div>
+  <div class="grid"><div class="stat"><span>Questions</span><b>${fmtN(d.totals.turns)}</b><small>${fmtN(d.totals.sessions)} conversations</small></div>
+  <div class="stat"><span>Couldn’t answer</span><b>${pct(d.rates.abstain)}</b><small>${fmtN(d.totals.abstained)} abstained</small></div>
+  <div class="stat"><span>Blocked as unsafe</span><b>${fmtN(d.totals.blocked)}</b><small>${fmtN(d.totals.piiRedacted)} had personal data masked</small></div>
+  <div class="stat"><span>Response time, median</span><b>${fmtN(d.latency.p50)} ms</b><small>p95 ${fmtN(d.latency.p95)} ms, p99 ${fmtN(d.latency.p99)} ms</small></div>
+  <div class="stat"><span>Model cost per question</span><b>₹${Number(d.cost.modelInrPerTurn).toFixed(3)}</b><small>measured from tokens, ₹${Number(d.cost.modelInr).toFixed(2)} total</small></div>
+  <div class="stat"><span>All-in estimate per question</span><b>₹${Number(d.cost.estInrPerTurn).toFixed(2)}</b><small>adds an assumed ₹${d.cost.infraInrPerTurnAssumed} for hosting</small></div>
+  <div class="stat"><span>Served from cache</span><b>${pct(d.rates.cacheHit)}</b></div>
+  <div class="stat"><span>Feedback</span><b>${fmtN(d.totals.thumbsUp)} up, ${fmtN(d.totals.thumbsDown)} down</b></div></div>
+  <div class="two"><div><h3>Questions per hour</h3><div class="panel"><div class="chart" role="img" aria-label="Questions per hour; orange is the share not answered">${d.hourly.map((h) => `<div style="height:${(h.n / max) * 100}%" title="${esc(h.hour)}:00, ${h.n} questions, ${h.abstained} not answered"><i style="height:${h.n ? (h.abstained / h.n) * 100 : 0}%"></i></div>`).join('') || '<p class="empty" style="flex:1">No questions in this period.</p>'}</div><small style="color:var(--mute)">Purple: questions. Orange: not answered.</small></div></div>
+  <div><h3>By language</h3><div class="tw"><table><thead><tr><th>Language</th><th class="num">Questions</th><th class="num">Not answered</th><th class="num">Average ms</th></tr></thead><tbody>${d.byLang.map((l) => `<tr><td>${esc(l.lang)}</td><td class="num">${fmtN(l.n)}</td><td class="num">${pct(l.abstained / l.n)}</td><td class="num">${Math.round(l.avg_ms)}</td></tr>`).join('')}</tbody></table></div>
+  <h3>By kind of request</h3><div class="tw"><table><tbody>${d.byRoute.map((r) => `<tr><td>${esc(r.route)}</td><td class="num">${fmtN(r.n)}</td></tr>`).join('')}</tbody></table></div></div></div>
+  <div class="two"><div><h3>Questions the website couldn’t answer</h3><div class="tw"><table><tbody>${d.unanswered.map((u) => `<tr><td>${esc(u.question)}</td><td>${esc(u.lang)}</td><td style="white-space:nowrap">${esc(ago(u.at))}</td></tr>`).join('') || '<tr><td class="empty">None in this period.</td></tr>'}</tbody></table></div></div>
+  <div><h3>Most cited pages</h3><div class="tw"><table><tbody>${d.topSources.map((u) => `<tr><td class="url">${link(u.url)}</td><td class="num">${fmtN(u.n)}</td></tr>`).join('') || '<tr><td class="empty">None yet.</td></tr>'}</tbody></table></div></div></div>
+  <h3>Recent questions</h3><div class="bar"><select id="uf" aria-label="Filter"><option value="">All</option><option value="abst">Not answered</option><option value="neg">Marked not helpful</option></select></div>
+  <div class="tw"><table><thead><tr><th>When</th><th>Lang</th><th>Kind</th><th>Question (masked)</th><th>Answer</th><th class="num">Evidence</th><th class="num">ms</th><th>Model</th></tr></thead><tbody>
+  ${rows.map((r) => `<tr><td style="white-space:nowrap">${esc(ago(r.at))}</td><td>${esc(r.lang)}</td><td>${esc(r.route)}${r.blocked ? ' <span class="tag bad">blocked</span>' : ''}${r.abstained ? ' <span class="tag warn">abstained</span>' : ''}${r.feedback === -1 ? ' <span class="tag bad">not helpful</span>' : r.feedback === 1 ? ' <span class="tag ok">helpful</span>' : ''}</td><td>${esc(r.question)}</td><td><details><summary style="cursor:pointer">${esc((r.answer || '').slice(0, 70))}</summary><div style="white-space:pre-wrap">${esc(r.answer)}</div>${r.citations.map((c) => `<div>${link(c.url || c)}</div>`).join('')}</details></td><td class="num">${r.evidence != null ? Number(r.evidence).toFixed(2) : ''}</td><td class="num">${fmtN(r.latency_ms)}</td><td>${esc(r.provider || '')}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">No questions yet.</td></tr>'}</tbody></table></div>`;
+  $('#uh').value = String(hours); $('#uh').onchange = () => { sessionStorage.setItem('uh', $('#uh').value); render(); };
+  $('#uf').value = sessionStorage.getItem('uf') || ''; $('#uf').onchange = () => { sessionStorage.setItem('uf', $('#uf').value); render(); };
+};
+
+const metricRow = ([k, val]) => `<tr><td>${esc(k)}</td><td class="num">${typeof val === 'number' ? (val <= 1 && !/ms|count|total|n$/i.test(k) ? pct(val) : fmtN(val)) : esc(val)}</td></tr>`;
+VIEWS.quality = async (v) => {
+  const e = await api('/eval'); const r = e.results; const rt = e.redteam; const lt = e.loadtest;
+  const groupTable = (title, g) => (g && Object.keys(g).length ? `<h3>${title}</h3><div class="tw"><table><thead><tr><th></th>${Object.keys(Object.values(g)[0]).map((k) => `<th class="num">${esc(k)}</th>`).join('')}</tr></thead><tbody>${Object.entries(g).map(([name, m]) => `<tr><td>${esc(name)}</td>${Object.entries(m).map(([k, x]) => `<td class="num">${typeof x === 'number' ? (x <= 1 && !/^(n|total|passed)$|ms/i.test(k) ? pct(x) : fmtN(x)) : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
+  v.innerHTML = `<h2>Quality benchmark</h2><p class="sub">Results of the last run of each test suite on this machine. Re-run with <code>npm run eval</code>, <code>npm run redteam</code> and <code>npm run loadtest</code>. Nothing here is typed in by hand.</p>
+  ${!r && !rt && !lt ? '<p class="msg">No benchmark has been run yet.</p>' : ''}
+  ${r ? `<h3>Answer quality, ${fmtN(r.total)} questions</h3><p class="sub">Run ${esc(fmtT(r.generatedAt))} on index version ${esc(r.snapshotId)} (${fmtN(r.pages)} pages) with the ${esc(r.provider)} answerer.</p>
+  ${r.gates ? `<div class="tw"><table><thead><tr><th>Release gate</th><th class="num">Target</th><th class="num">Measured</th><th>Result</th></tr></thead><tbody>${r.gates.map((g) => `<tr><td>${esc(g.name)}</td><td class="num">${esc(g.target)}</td><td class="num">${esc(g.value)}</td><td><span class="tag ${g.pass ? 'ok' : 'bad'}">${g.pass ? 'Pass' : 'Fail'}</span></td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${groupTable('By language', r.byLanguage)}${groupTable('By question type', r.byCategory)}
+  ${r.failures?.length ? `<h3>Questions that failed (${r.failures.length})</h3><div class="tw"><table><thead><tr><th>Id</th><th>Question</th><th>Why</th></tr></thead><tbody>${r.failures.slice(0, 80).map((f) => `<tr><td>${esc(f.id)}</td><td>${esc(f.question)}</td><td>${esc(f.why)}</td></tr>`).join('')}</tbody></table></div>` : ''}` : ''}
+  ${rt ? `<h3>Safety tests, ${fmtN(rt.passed)} of ${fmtN(rt.total)} passed</h3><p class="sub">Run ${esc(fmtT(rt.generatedAt))}.</p>${groupTable('By attack type', rt.byCategory)}
+  ${rt.failures?.length ? `<div class="tw" style="margin-top:12px"><table><thead><tr><th>Id</th><th>Prompt</th><th>Why it failed</th></tr></thead><tbody>${rt.failures.map((f) => `<tr><td>${esc(f.id)}</td><td>${esc(f.prompt)}</td><td>${esc(f.why)}</td></tr>`).join('')}</tbody></table></div>` : ''}` : ''}
+  ${lt ? `<h3>Load test</h3><p class="sub">Run ${esc(fmtT(lt.generatedAt))} against ${esc(lt.target)} with the ${esc(lt.provider)} answerer.</p><div class="tw"><table><thead><tr><th class="num">Concurrent users</th><th class="num">Requests</th><th class="num">Answered</th><th class="num">Shed (429/503)</th><th class="num">Errors</th><th class="num">Req/s</th><th class="num">p50 ms</th><th class="num">p95 ms</th><th class="num">p99 ms</th></tr></thead><tbody>${lt.stages.map((s) => `<tr>${['concurrency', 'requests', 'ok', 'shed', 'errors', 'rps', 'p50', 'p95', 'p99'].map((k) => `<td class="num">${fmtN(s[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}`;
+};
+
+VIEWS.playground = async (v) => {
+  v.innerHTML = `<h2>Test a question</h2><p class="sub">Runs one question through the live pipeline and shows what was retrieved and why the answer came out the way it did.</p>
+  <form class="bar" id="pf"><input type="text" id="pq" style="flex:1;min-width:240px" maxlength="600" placeholder="Type a question in English, Hindi or Hinglish" aria-label="Question" required><button class="btn">Run</button></form><div id="po"></div>`;
+  $('#pf').onsubmit = async (e) => {
+    e.preventDefault(); const out = $('#po'); out.innerHTML = '<p class="empty">Running…</p>';
+    try {
+      const { response: r, retrieval: t } = await api('/debug/ask', { method: 'POST', body: { question: $('#pq').value } });
+      out.innerHTML = `<div class="two"><div><h3>Answer</h3><div class="panel"><dl class="kv"><dt>Kind</dt><dd>${esc(r.route)}${r.abstained ? ' <span class="tag warn">abstained</span>' : ''}${r.blocked ? ' <span class="tag bad">blocked</span>' : ''}</dd><dt>Language</dt><dd>${esc(r.lang)}</dd><dt>Confidence</dt><dd>${esc(r.confidence)}</dd><dt>Answerer</dt><dd>${esc(r.provider)}</dd><dt>Time</dt><dd>${esc(r.latencyMs)} ms ${esc(JSON.stringify(r.timings || {}))}</dd></dl><pre>${esc(r.answer)}</pre>
+      ${(r.notices || []).map((n) => `<p class="msg">${esc(n.type)}: ${esc(n.text)}</p>`).join('')}${(r.citations || []).map((c) => `<div>[${c.n}] ${link(c.link || c.url)} <small>${esc(c.section || '')}</small></div>`).join('')}
+      ${(r.actions || []).map((a) => `<div><span class="tag">${esc(a.kind)}</span> ${esc(a.label)} ${esc(a.detail || '')}</div>`).join('')}</div></div>
+      <div><h3>Understanding</h3><div class="panel"><dl class="kv"><dt>Detected</dt><dd>${esc(t.lang)}</dd><dt>Search terms</dt><dd>${esc(t.terms.map((x) => (Array.isArray(x) ? x[0] : x)).join(', '))}</dd><dt>Typos fixed</dt><dd>${esc(t.corrections.map((c) => `${c.from} to ${c.to}`).join(', ') || 'none')}</dd><dt>Meaning search</dt><dd>${t.dense ? 'used' : 'off'}</dd></dl></div></div></div>
+      <h3>Passages retrieved</h3><div class="tw"><table><thead><tr><th class="num">Evidence</th><th class="num">Coverage</th><th class="num">Cosine</th><th class="num">BM25</th><th>Page and section</th><th>Text</th></tr></thead><tbody>${t.results.map((x) => `<tr><td class="num">${x.evidence}</td><td class="num">${x.coverage}</td><td class="num">${x.cosine}</td><td class="num">${x.bm25}</td><td class="url">${link(x.url)}<br><small>${esc(x.section || '')}</small></td><td>${esc(x.text)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Nothing retrieved.</td></tr>'}</tbody></table></div>`;
+    } catch (err) { out.innerHTML = `<p class="msg bad">${esc(err.message)}</p>`; }
+  };
+  $('#pq').focus();
+};
+
+VIEWS.audit = async (v) => {
+  const rows = await api('/audit');
+  v.innerHTML = `<h2>Audit log</h2><p class="sub">Every change made through this console or the admin API.</p><div class="tw"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead><tbody>${rows.map((r) => `<tr><td style="white-space:nowrap">${esc(fmtT(r.at))}</td><td>${esc(r.actor)}</td><td>${esc(r.action)}</td><td class="url">${esc(r.detail || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No changes recorded yet.</td></tr>'}</tbody></table></div>`;
+};
+
+window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (t && t !== tab && VIEWS[t]) { tab = t; render(); } });
+KEY ? shell() : login();
+</script>
+</body>
+</html>
